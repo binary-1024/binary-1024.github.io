@@ -2,13 +2,14 @@
 
 [打开书房](https://binary-1024.github.io/) · [问题选读](https://binary-1024.github.io/#questions)
 
-这是 binary-1024 的 GitHub Pages 个人主页。三册交互图谱和工程笔记各自保留原有地址。
+这是 binary-1024 的 GitHub Pages 个人主页。四册交互图谱和工程笔记各自保留原有地址。
 
 | 书目 | 阅读内容 |
 | --- | --- |
 | [AI Agent 演进树](https://binary-1024.github.io/agent-evolution/) | 从反馈控制到多智能体协作 |
 | [人工智能演进图谱](https://binary-1024.github.io/agent-evolution/ai/) | 各领域的历史与交汇案例 |
 | [Agent 评测与验证](https://binary-1024.github.io/agent-evolution/evals/) | 任务记录、验收规则与可靠性 |
+| [软件供应链安全演进史](https://binary-1024.github.io/supply-chain-evolution/) | 从早期开源协作、构建交付到开放模型与 Agent 供应链 |
 | [慢慢思考](https://binary-1024.github.io/slow-thinking-agent/) | Agent 开发与设计中的工程取舍 |
 
 ## 维护

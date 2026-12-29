@@ -1,6 +1,6 @@
 @font-face {
   font-family: Song;
-  src: url("fonts/song.woff2") format("woff2");
+  src: url("fonts/song.woff2?v=4") format("woff2");
   font-weight: 630;
   font-display: swap;
 }
@@ -58,22 +58,29 @@ h2::after { content: ""; flex: 1; height: 1px; background: var(--line) }
 .agent { --tone: #265d48; --shade: #eaf0e6 }
 .ai { --tone: #305972; --shade: #e8eef0 }
 .eval { --tone: #98492e; --shade: #f5ebe2 }
+.chain { --tone: #664b76; --shade: #f1ecf3 }
 .notes { --tone: #73572d; --shade: #f3efdf }
-.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.5vw, 24px) }
+.shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(13px, 1.25vw, 20px) }
 .shelf a {
   display: block;
   height: 100%;
-  padding: 18px clamp(17px, 1.65vw, 26px) 24px;
+  padding: 17px clamp(13px, 1.1vw, 17px) 22px;
+  container-type: inline-size;
   color: var(--tone);
   background-color: var(--shade);
   border-top: 2px solid;
 }
-.label { font-size: 13px; font-weight: 500; letter-spacing: .04em; gap: 10px }
+.label { white-space: nowrap; font-size: 13px; font-weight: 500; letter-spacing: .04em; gap: 10px }
 .label span { font: 560 15px/1 var(--serif); padding: 3px 0 0 10px; border-left: 1px solid color-mix(in srgb, currentColor 38%, transparent) }
 .label svg, .list svg, footer svg { width: 21px; height: 21px; margin-left: auto; flex: none }
 .label svg { transform: rotate(-45deg) }
-.shelf img { width: 78%; max-width: 210px; height: auto; margin: 18px auto 19px }
-h3 { font: 630 clamp(20px, 1.75vw, 26px)/1.36 var(--serif); color: var(--ink) }
+.shelf img { width: 86%; max-width: 210px; height: auto; margin: 18px auto 19px }
+h3 { font: 630 clamp(18px, 1.51vw, 22px)/1.38 var(--serif); color: var(--ink) }
+.chain h3 { font-size: clamp(18px, 9.9cqi, 22px) }
+@container (max-width: 182px) {
+  .chain h3 { font-size: clamp(15px, 11.2cqi, 20px) }
+  .chain h3 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+}
 .shelf p { font-size: clamp(14px, 1.05vw, 15px); color: #41534a; line-height: 1.8; margin-top: 10px; text-wrap: balance }
 .shelf a:is(:focus-visible, :hover) h3 { color: var(--tone) }
 #questions { margin: 54px 0 68px }
@@ -98,6 +105,24 @@ footer svg { width: 17px; transform: rotate(-90deg) }
   .copy p { font-size: 15px }
   .label { gap: 7px; font-size: 12px }
   .label span { padding-left: 7px; font-size: 14px }
+}
+@media (min-width: 971px) and (max-width: 1100px) {
+  .shelf { grid-template-columns: repeat(4, 1fr) }
+  h3 { font-size: 20px }
+}
+@media (max-width: 1100px) {
+  .shelf .notes { grid-column: 1 / -1 }
+  .shelf .notes a {
+    display: grid;
+    grid-template-columns: 23% 1fr;
+    align-items: center;
+    padding: 14px 24px 16px;
+    gap: 3px 20px;
+  }
+  .notes .label { grid-area: 1/2 }
+  .shelf .notes img { grid-area: 1/1/4/2; width: 100%; max-width: 164px; margin: 0 auto }
+  .notes h3 { grid-area: 2/2 }
+  .shelf .notes p { grid-area: 3/2; margin: 0; text-wrap: pretty }
 }
 @media (max-width: 970px) {
   .mast { min-height: 68px }
@@ -134,6 +159,7 @@ footer svg { width: 17px; transform: rotate(-90deg) }
 }
 @media (max-width: 540px) {
   .shelf { gap: 12px }
+  .shelf .notes a { grid-template-columns: 30% 1fr; gap: 4px 13px; padding: 13px 14px 15px }
   .shelf a { padding: 12px 13px 16px }
   .label { font-size: 12px }
   .label span { display: none }
@@ -141,6 +167,15 @@ footer svg { width: 17px; transform: rotate(-90deg) }
   .shelf img { width: 95%; margin-block: 8px 13px }
   h3 { font-size: clamp(15px, 4.3vw, 20px) }
   .shelf p { font-size: 13px; line-height: 1.65; margin-top: 7px }
+}
+@container (max-width: 195px) {
+  .label { gap: 6px; font-size: 12px; letter-spacing: 0 }
+  .label span { font-size: 14px; padding-left: 6px }
+}
+@container (max-width: 170px) {
+  .label { gap: 5px }
+  .label span { font-size: 13px; padding-left: 5px }
+  .label svg { width: 17px; height: 17px }
 }
 @media (max-width: 379px) {
   .wrap { width: calc(100% - 28px) }
