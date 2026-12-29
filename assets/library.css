@@ -1,0 +1,151 @@
+@font-face {
+  font-family: Song;
+  src: url("fonts/song.woff2") format("woff2");
+  font-weight: 630;
+  font-display: swap;
+}
+@font-face {
+  font-family: Reader;
+  src: url("fonts/reader.woff2") format("woff2");
+  font-weight: 560;
+  font-display: swap;
+}
+:root {
+  --paper: #f9f8f1;
+  --ink: #192f27;
+  --muted: #4a5e54;
+  --line: #ced4c7;
+  --rust: #a84429;
+  --serif: Reader, Georgia, Song, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, ul, p { margin: 0; padding: 0 }
+ul { list-style: none }
+a { color: inherit; text-decoration: none }
+a:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px }
+a:hover { color: var(--rust) }
+img, svg { display: block }
+::selection { color: #173d30; background: #dce8d5 }
+.symbols { position: absolute; width: 0; height: 0 }
+.skip { position: absolute; top: -100px; left: 12px; padding: 6px 12px; background: var(--paper) }
+.skip:focus { top: 12px }
+.wrap { width: min(88%, 1240px); margin-inline: auto }
+header { border-bottom: 1px solid var(--line) }
+.mast, nav, .mast a, .eyebrow, h2, .label, footer, footer a { display: flex; align-items: center }
+.mast, footer { justify-content: space-between }
+.mast { min-height: 76px }
+.signature { gap: 10px; font: 560 27px/1 var(--serif); letter-spacing: -.035em; padding-top: 5px }
+.signature img { margin-top: -5px }
+nav { gap: clamp(18px, 3vw, 46px); font-size: 14px; letter-spacing: .045em }
+nav a, footer a { min-height: 44px }
+.profile { gap: 9px; font-size: 15px; letter-spacing: 0; font-weight: 500 }
+.profile::before { content: ""; height: 18px; border-left: 1px solid #c3cbbd; margin-right: clamp(9px, 2.3vw, 37px) }
+.intro { display: grid; grid-template-columns: 36% 64%; align-items: center; padding: 2% 0 1% }
+.copy { position: relative; z-index: 1; grid-area: 1/1/2/3; width: fit-content }
+.landscape { grid-area: 1/2; width: 110%; height: auto; margin-left: -4% }
+.eyebrow { gap: 14px; color: var(--rust); text-transform: uppercase; font: 500 12px/1.4 "SFMono-Regular", Consolas, monospace; letter-spacing: .19em }
+.eyebrow::before { content: ""; width: 36px; height: 1px; background: currentColor }
+h1, h2 { --serif: Song, "Songti SC", "Noto Serif CJK SC", SimSun, serif }
+h1 { font: 630 clamp(48px, 5vw, 72px)/1.3 var(--serif); letter-spacing: .015em; margin: 17px 0 12px }
+.copy p { font-size: clamp(15px, 1.22vw, 18px); line-height: 1.9; color: var(--muted) }
+h2 { font: 630 25px/1.4 var(--serif); gap: 22px; margin-bottom: 21px }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--line) }
+.agent { --tone: #265d48; --shade: #eaf0e6 }
+.ai { --tone: #305972; --shade: #e8eef0 }
+.eval { --tone: #98492e; --shade: #f5ebe2 }
+.notes { --tone: #73572d; --shade: #f3efdf }
+.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.5vw, 24px) }
+.shelf a {
+  display: block;
+  height: 100%;
+  padding: 18px clamp(17px, 1.65vw, 26px) 24px;
+  color: var(--tone);
+  background-color: var(--shade);
+  border-top: 2px solid;
+}
+.label { font-size: 13px; font-weight: 500; letter-spacing: .04em; gap: 10px }
+.label span { font: 560 15px/1 var(--serif); padding: 3px 0 0 10px; border-left: 1px solid color-mix(in srgb, currentColor 38%, transparent) }
+.label svg, .list svg, footer svg { width: 21px; height: 21px; margin-left: auto; flex: none }
+.label svg { transform: rotate(-45deg) }
+.shelf img { width: 78%; max-width: 210px; height: auto; margin: 18px auto 19px }
+h3 { font: 630 clamp(20px, 1.75vw, 26px)/1.36 var(--serif); color: var(--ink) }
+.shelf p { font-size: clamp(14px, 1.05vw, 15px); color: #41534a; line-height: 1.8; margin-top: 10px; text-wrap: balance }
+.shelf a:is(:focus-visible, :hover) h3 { color: var(--tone) }
+#questions { margin: 54px 0 68px }
+#questions h2 { margin-bottom: 10px }
+.list a { display: grid; grid-template-columns: minmax(170px, 20%) 1fr auto; align-items: center; padding: 17px 2px; gap: 0 20px; font-size: 17px; text-wrap: pretty }
+.list li + li { border-top: 1px solid #e0e2d8 }
+.list span { color: var(--tone); font-size: 14px }
+.list span::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 13px 3px 0; border-radius: 50%; background: currentColor }
+footer { border-top: 1px solid var(--line); color: var(--muted); padding: 16px 0 24px; font-size: 13px }
+footer a { gap: 8px }
+footer svg { width: 17px; transform: rotate(-90deg) }
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth }
+  .shelf a, .label svg, .list svg { transition: transform .2s ease }
+  .shelf a:hover { transform: translateY(-4px) }
+  .shelf a:hover .label svg { transform: translate(2px, -2px) rotate(-45deg) }
+  .list a:hover svg { transform: translateX(3px) }
+}
+@media (max-width: 1100px) {
+  .wrap { width: 91% }
+  .intro { padding-block: 3% }
+  .copy p { font-size: 15px }
+  .label { gap: 7px; font-size: 12px }
+  .label span { padding-left: 7px; font-size: 14px }
+}
+@media (max-width: 970px) {
+  .mast { min-height: 68px }
+  .shelf { grid-template-columns: repeat(2, 1fr); gap: 18px }
+  .shelf a { padding: 18px 24px 24px }
+  .shelf img { width: 63%; margin-block: 10px 14px }
+  .label { font-size: 13px }
+  h3 { font-size: 23px }
+  .copy p { font-size: 14px }
+  h1 { font-size: 5.6vw; margin: 10px 0 12px }
+  h2 { font-size: 22px; margin-bottom: 16px }
+}
+@media (max-width: 740px) {
+  .wrap { width: calc(100% - 40px) }
+  .mast { min-height: 62px }
+  .signature { gap: 6px; font-size: 22px }
+  .signature img { width: 29px; height: 29px }
+  nav { font-size: 13px; letter-spacing: 0; gap: 18px }
+  .profile::before, .profile span { display: none }
+  .intro { display: flex; flex-direction: column; padding: 36px 0 19px; text-align: center }
+  .eyebrow { justify-content: center; font-size: 11px }
+  .eyebrow::after { content: ""; width: 36px; height: 1px; background: currentColor }
+  h1 { font-size: clamp(36px, 9.6vw, 50px) }
+  .copy p { line-height: 1.8; font-size: clamp(13px, 3.6vw, 16px); text-wrap: balance }
+  .landscape { width: calc(100% + 30px); margin: 12px 0 0 -10px }
+  .shelf { gap: 14px }
+  .shelf a { padding: 14px 18px 18px }
+  .shelf img { width: 78% }
+  h3 { font-size: 20px }
+  #questions { margin: 36px 0 38px }
+  .list a { grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 16px; padding-block: 14px }
+  .list span { grid-column: 1; font-size: 13px }
+  .list svg { grid-column: 2; grid-row: 1/3; width: 18px }
+}
+@media (max-width: 540px) {
+  .shelf { gap: 12px }
+  .shelf a { padding: 12px 13px 16px }
+  .label { font-size: 12px }
+  .label span { display: none }
+  .label svg { width: 18px; height: 18px }
+  .shelf img { width: 95%; margin-block: 8px 13px }
+  h3 { font-size: clamp(15px, 4.3vw, 20px) }
+  .shelf p { font-size: 13px; line-height: 1.65; margin-top: 7px }
+}
+@media (max-width: 379px) {
+  .wrap { width: calc(100% - 28px) }
+  nav { gap: 12px; font-size: 12px }
+  .signature { font-size: 19px }
+  .shelf { gap: 8px }
+  .shelf a { padding-inline: 9px }
+}

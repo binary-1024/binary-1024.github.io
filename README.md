@@ -1,0 +1,18 @@
+# 人工智能书房
+
+[打开书房](https://binary-1024.github.io/) · [问题选读](https://binary-1024.github.io/#questions)
+
+这是 binary-1024 的 GitHub Pages 个人主页。三册交互图谱和工程笔记各自保留原有地址。
+
+| 书目 | 阅读内容 |
+| --- | --- |
+| [AI Agent 演进树](https://binary-1024.github.io/agent-evolution/) | 从反馈控制到多智能体协作 |
+| [人工智能演进图谱](https://binary-1024.github.io/agent-evolution/ai/) | 各领域的历史与交汇案例 |
+| [Agent 评测与验证](https://binary-1024.github.io/agent-evolution/evals/) | 任务记录、验收规则与可靠性 |
+| [慢慢思考](https://binary-1024.github.io/slow-thinking-agent/) | Agent 开发与设计中的工程取舍 |
+
+## 维护
+
+在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，然后打开 [本地首页](http://127.0.0.1:8000/)。书目和选读指向已发布的项目页面。更新这些链接时，请同时核对栏目首页和文章定位。
+
+GitHub Pages 从 `main` 分支根目录直接发布。首页和导航在 [index.html](index.html)，布局在 [assets/library.css](assets/library.css)。主图、分享封面、插图和字体均由本站托管。字体子集使用 [Newsreader](assets/fonts/newsreader-OFL.txt) 和 [Noto Serif SC](assets/fonts/notoserifsc-OFL.txt)，均遵循 SIL Open Font License 1.1。

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 112" fill="none" stroke="#715b32" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="h" width="3" height="3" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><path d="M0 0v3" stroke-width="1.6"/></pattern>
+    <g id="half">
+      <path d="M104 96Q80 82 24 91l13-45q47-12 67 6Z" fill="url(#h)" stroke-width="1.5"/>
+      <path d="M104 96Q82 82 28 88l12-44q44-11 64 5Z" fill="#f5f0df" stroke-width="1.25"/>
+      <path d="M30 85q53-6 74 11M33 82q50-6 71 14"/>
+      <path d="M104 94Q90 75 35 79l8-43q42-8 61 13Z" fill="#f5f0df" stroke-width="1.6"/>
+      <g stroke-width=".85">
+        <path d="M52 44q28-2 42 7M51 49q28-2 43 7M50 54q28-2 44 7M49 59q29-2 45 7M48 64q30-2 46 7M47 69q16-1 26 0"/>
+      </g>
+    </g>
+  </defs>
+  <g opacity=".52" stroke-width=".7">
+    <path d="M14 96h180M44 100h120M75 104h58M11 65h182M104 7v85" stroke-dasharray="2 3"/>
+    <path d="M45 52a61 61 0 0 1 118 0M59 52a47 47 0 0 1 90 0" stroke-dasharray="1 3"/>
+    <path d="M14 96h180M44 100h120M75 104h58"/>
+  </g>
+  <use href="#half"/><use href="#half" transform="translate(208) scale(-1 1)"/>
+  <path d="M75 81v14l5-2 5 4V84Z" fill="#b35132" stroke="none"/>
+  <g transform="rotate(40 121 75)" stroke-width="1.4">
+    <path d="M121 75q-2-7-6-11l2-10h8l2 10q-4 4-6 11Z" fill="#f5f0df"/>
+    <path d="M121 75V63"/><circle cx="121" cy="63" r="1"/>
+    <path d="M117 54q0-12-2-21V2q6-5 12 0v31q-2 9-2 21Z" fill="#f5f0df"/>
+    <path d="M120 54q-1-13-2-21V1q4-3 9 1v31q-2 9-2 21Z" fill="url(#h)"/>
+    <path d="M115 34h12M115 30h12M116 51h10M115 5h12l3 2v18" stroke-width="2"/>
+  </g>
+</svg>

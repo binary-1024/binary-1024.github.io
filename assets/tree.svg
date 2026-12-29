@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 112" fill="none" stroke="#235f4a" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <circle id="tip" r="2.9" stroke-width="1.25" fill="#eef2e8"/>
+    <circle id="bud" r="2.8" fill="#2f6b55" stroke="none"/>
+    <g id="bough">
+      <path d="M104 96C104 66 62 88 32 61M104 96C104 66 79 72 59 44M104 85C104 59 92 58 82 32M104 77C104 61 97 56 97 32" stroke-width="1.5"/>
+      <path d="M83 77Q73 76 63 61M74 76Q53 75 42 84M54 77Q47 78 28 73M60 75Q44 70 46 53M70 73Q55 69 56 60M82 64Q71 53 74 39M82 64Q70 55 52 64M93 73Q82 63 85 47M94 56Q93 43 89 22M72 57Q63 51 69 29M68 55Q64 49 49 40M97 39Q96 33 99 15"/>
+      <use href="#tip" x="69" y="29"/><use href="#tip" x="89" y="22"/><use href="#tip" x="28" y="73"/>
+      <use href="#tip" x="46" y="53"/><use href="#tip" x="59" y="44"/><use href="#tip" x="85" y="47"/>
+      <use href="#bud" x="32" y="61"/><use href="#bud" x="42" y="84"/><use href="#bud" x="49" y="40"/>
+      <use href="#bud" x="63" y="61"/><use href="#bud" x="74" y="39"/><use href="#bud" x="82" y="32"/>
+      <use href="#bud" x="97" y="32"/><use href="#bud" x="56" y="60"/><use href="#bud" x="99" y="15"/>
+    </g>
+  </defs>
+  <g stroke-width=".6" opacity=".52">
+    <path d="M19 86a86 86 0 0 1 170 0M40 86a65 65 0 0 1 128 0" stroke-dasharray="2 3"/>
+    <path d="M15 95h178M63 100h82M79 104h50M70 91h68"/>
+  </g>
+  <use href="#bough"/><use href="#bough" transform="translate(208) scale(-1 1)"/>
+  <path d="M104 96V7" stroke-width="2"/>
+  <path d="M104 62v34M104 80q0 12-10 15m10-15q0 12 10 15" stroke-width="2.2"/>
+  <g fill="#be552f" stroke="#edf1e7" stroke-width="1.3">
+    <circle cx="104" cy="7" r="4.8"/><circle cx="149" cy="44" r="4"/><circle cx="46" cy="53" r="4"/>
+  </g>
+</svg>
