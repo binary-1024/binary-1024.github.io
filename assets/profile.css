@@ -1,6 +1,6 @@
 @font-face {
   font-family: Song;
-  src: url("fonts/profile.woff2?v=6") format("woff2");
+  src: url("fonts/profile.woff2?v=7") format("woff2");
   font-weight: 640;
   font-display: swap;
 }
@@ -75,46 +75,30 @@ h2 span { font: italic 425 21px/1 var(--roman); letter-spacing: -.01em; color: v
 h2::after { content: ""; flex: 1; margin-left: 9px; height: 1px; background-color: var(--rule) }
 #research h2, #practice h2, h3 { font-family: var(--roman), var(--song) }
 h3 { font-size: clamp(20px, 1.58vw, 23px); font-weight: 640; line-height: 1.45 }
-.casebook {
-  display: grid;
-  grid-template-columns: 43% 1fr;
-  gap: 5.5%;
-  align-items: start;
-  margin-top: 26px;
+.scope {
+  margin-block: 16px 22px;
+  font-size: clamp(15px, 1.2vw, 17px);
+  color: var(--text);
+  line-height: 1.9;
+  text-wrap: pretty;
 }
-.casebook h3 { text-wrap: balance }
-.casebook > div:first-child { padding-top: 7px }
-.casebook p, .casebook noscript { font-size: clamp(15px, 1.1vw, 16px); color: var(--text); line-height: 1.8; text-wrap: pretty }
-.case-intro { margin: 10px 0 16px }
-.case-row {
-  display: flex;
-  align-items: center;
-  border-top: 1px solid var(--fine);
-  padding: 5px 0;
-  gap: 6px;
-  font-size: clamp(14px, 1.1vw, 16px);
+.governance {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+  font-size: clamp(14px, 1.07vw, 16px);
+  line-height: 1.65;
 }
-.case-row > span { width: 19%; font-size: .92em; color: var(--muted) }
-.case-row label { position: relative; flex: 1; cursor: pointer }
-.case-row input { position: absolute; opacity: 0; width: 1px; height: 1px }
-.case-row label span { display: grid; place-items: center; min-height: 40px; border-radius: 4px }
-.case-row label:hover span { background-color: #e9eee5 }
-.case-row input:checked + span { background: var(--pine); color: white; font-weight: 500 }
-.case-row input:focus-visible + span { outline: 2px solid var(--rust); outline-offset: 2px }
-.case-note {
-  background: #edf1e7;
-  border-left: 3px solid #94ab96;
-  padding: 24px clamp(24px, 2.5vw, 38px) 20px;
-}
-.case-context { color: var(--rust); font-size: 14px; margin-bottom: 7px; font-weight: 500 }
-.case-note p { margin-top: 9px }
-.case-note .case-action { color: var(--pine); font-weight: 500 }
-.case-more { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; margin-top: 12px; min-height: 36px; color: var(--pine) }
-.case-more span { border-bottom: 1px solid #94ae9b }
-.case-more svg { width: 17px; height: 17px }
-.case-more:hover { color: var(--rust) }
-.case-more:hover span { border-bottom-color: currentColor }
-.topics article:target { background: #edf1e7; box-shadow: 10px 0 #edf1e7, -10px 0 #edf1e7 }
+.governance thead { background: #ebf0e7; color: var(--pine) }
+.governance thead th { padding: 10px 12px; font-size: 15px; font-weight: 600 }
+.governance thead th:first-child { width: 23% }
+.governance tbody tr { border-bottom: 1px solid var(--fine) }
+.governance tbody th { font: 640 20px/1.45 var(--roman), var(--song); color: var(--ink) }
+.governance small { display: block; word-break: keep-all; margin-top: 4px; font: 400 14px/1.65 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--muted) }
+.governance tbody :is(th, td) { padding: 17px 12px; text-wrap: balance }
+.governance td span { display: none }
 .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5.5%; margin-top: 4px }
 article { display: grid; grid-template-columns: 76px 1fr; align-items: start; gap: 22px; padding-block: 28px }
 article:nth-child(n+3) { border-top: 1px solid var(--fine) }
@@ -157,12 +141,13 @@ footer svg { transform: rotate(-90deg); width: 16px }
   a:hover .external { transform: translate(2px,-2px) }
 }
 @media (max-width: 1100px) {
+  .governance thead th:first-child { width: 25% }
+  .governance :is(thead, tbody) :is(th, td) { padding-inline: 9px }
+  .governance small { font-size: 13px }
+  .governance tbody th { font-size: 18px }
   .wrap { width: 90% }
   #intro { grid-template-columns: 47% 53%; padding-block: 5% }
   article { grid-template-columns: 60px 1fr; gap: 16px }
-  .casebook { grid-template-columns: 44% 1fr; gap: 4% }
-  .case-row { gap: 3px }
-  .case-row > span { width: 16% }
   .works li { grid-template-columns: 25% 1fr }
 }
 @media (max-width: 900px) {
@@ -181,15 +166,18 @@ footer svg { transform: rotate(-90deg); width: 16px }
   h2 { font-size: 25px }
   h3 { font-size: 19px }
   article p { font-size: 14px }
-  .casebook { grid-template-columns: 45% 1fr; gap: 3% }
-  .casebook p { font-size: 14px }
-  .case-row { font-size: 13px }
-  .case-note { padding: 19px 18px 14px }
-  .case-context { font-size: 13px }
   .schools li { grid-template-columns: 25% 28% 1fr }
   .schools p { font-size: 15px }
 }
 @media (max-width: 740px) {
+  .scope { margin: 12px 0 6px; line-height: 1.8 }
+  .governance, .governance tbody, .governance tr { display: block }
+  .governance thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .governance tr { padding: 16px 0 }
+  .governance tbody th { display: flex; align-items: baseline; gap: 10px; padding: 0 0 7px }
+  .governance small { margin: 0; font-size: 13px }
+  .governance tbody td { display: flex; gap: 14px; padding: 2px 0; font-size: 15px }
+  .governance td span { display: inline; font-weight: 550; color: var(--pine) }
   .wrap { width: min(94%, 580px) }
   .mast { min-height: 62px }
   .signature { font-size: 22px; gap: 7px }
@@ -206,12 +194,6 @@ footer svg { transform: rotate(-90deg); width: 16px }
   .study { width: 100%; max-width: 475px }
   h2 { gap: 11px; font-size: 23px }
   h2 span { font-size: 19px }
-  .casebook { display: block; margin-top: 18px }
-  .casebook > div:first-child { padding-top: 0 }
-  .casebook p { font-size: 15px }
-  .case-intro { margin: 7px 0 13px }
-  .case-row { gap: 4px; font-size: 14px }
-  .case-note { margin-top: 14px }
   .topics { display: block; margin-top: 3px }
   article { padding-block: 20px; grid-template-columns: 64px 1fr; gap: 16px }
   article + article { border-top: 1px solid var(--fine) }
@@ -245,13 +227,11 @@ footer svg { transform: rotate(-90deg); width: 16px }
   article h3 { font-size: 18px }
 }
 @media (max-width: 380px) {
+  .governance small { font-size: 12px }
+  .governance tbody th { font-size: 17px; gap: 7px }
   .wrap { width: calc(100% - 30px) }
   .study { width: calc(100% + 24px) }
   nav { gap: 9px }
-  .casebook h3 { font-size: 17px }
-  .case-row { font-size: 13px }
-  .case-note { padding: 15px 14px 12px }
-  .casebook p, .case-more { font-size: 14px }
   .signature { font-size: 18px; gap: 5px }
   .signature img { width: 24px; height: 24px }
   .degree { font-size: 14px }
@@ -264,7 +244,4 @@ footer svg { transform: rotate(-90deg); width: 16px }
 }
 @media (max-width: 345px) {
   nav a[href="#education"] { display: none }
-}
-@media (forced-colors: active) {
-  .case-row input:checked + span { outline: 2px solid Highlight; outline-offset: -3px }
 }
