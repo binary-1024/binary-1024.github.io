@@ -63,11 +63,11 @@ h1 { font: 640 clamp(56px, 5.55vw, 80px)/1.25 var(--song); align-items: baseline
 h1 span { font: italic 425 .5em/1 var(--roman); color: var(--pine); letter-spacing: -.03em }
 .degree { font-size: clamp(17px, 1.34vw, 20px); letter-spacing: .025em; margin: 13px 0 18px; font-weight: 500 }
 .degree span { color: var(--rust); font-weight: 700; margin-inline: .32em }
-.summary { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.88; color: var(--text); max-width: 28em; text-wrap: balance }
+.summary { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.88; color: var(--text); max-width: 29em; text-wrap: balance }
 .summary p:first-child { color: var(--pine); font-weight: 600 }
 .summary p + p { margin-top: 7px }
+.summary strong { font-weight: 550; color: var(--ink) }
 .summary :is(span, strong), .scope :is(span, a) { white-space: nowrap }
-.summary strong { color: var(--ink); font-weight: 550 }
 .actions { margin-top: 30px; gap: 26px }
 .actions a { min-height: 46px; gap: 10px; font-size: 15px; font-weight: 500 }
 .actions .primary { padding: 8px 20px; border-radius: 5px; background: var(--pine); color: white; gap: 20px }
@@ -208,7 +208,7 @@ footer svg { transform: rotate(-90deg); width: 16px }
   h1 { font-size: 6.1vw }
   .degree { font-size: 16px; letter-spacing: 0; margin-block: 12px }
   .summary { font-size: 15px; line-height: 1.85 }
-  .summary p:first-child { letter-spacing: -.01em }
+  .summary p:first-child { letter-spacing: -.03em }
   .actions { margin-top: 20px }
   .actions a { min-height: 44px; font-size: 14px }
   article { grid-template-columns: 48px 1fr; gap: 13px }
@@ -243,7 +243,7 @@ footer svg { transform: rotate(-90deg); width: 16px }
   h1 { font-size: clamp(46px, 10vw, 58px); justify-content: center }
   .degree { text-align: center; margin-block: 14px }
   .summary { max-width: 30em; margin-inline: auto }
-  .summary p:first-child { text-align: center }
+  .summary p:first-child { text-align: center; letter-spacing: normal }
   .actions { justify-content: center }
   .study { width: 100%; max-width: 475px }
   h2 { gap: 11px; font-size: 23px }
@@ -316,7 +316,7 @@ footer svg { transform: rotate(-90deg); width: 16px }
   nav .library svg, .roles span + span::before { display: none }
   .roles { display: grid }
 }
-@media (max-width: 370px), (min-width: 741px) and (max-width: 810px) {
-  .summary br { display: none }
+@media (max-width: 345px) {
+  .summary { font-size: 14px }
+  .summary p:first-child { letter-spacing: -.04em }
 }
-@media (max-width: 345px) { .summary { font-size: 14px } }
