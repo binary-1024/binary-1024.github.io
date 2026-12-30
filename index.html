@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f8f1">
   <title>金文会 · Wenhui Jin | 漏洞研究与软件供应链安全</title>
-  <meta name="description" content="金文会（Wenhui Jin），软件安全工程师，汉阳大学计算机科学与工程博士。曾主持 XNU 内核与智能合约漏洞检测研究，独立开发跨架构离线补丁检测引擎，带领团队研发覆盖漏洞全生命周期的多款安全 Agent。">
+  <meta name="description" content="金文会（Wenhui Jin），软件安全工程师，Hanyang University 计算机科学与工程博士。曾主持 XNU 内核与智能合约漏洞检测研究，独立开发跨架构离线补丁检测引擎，带领团队研发覆盖漏洞全生命周期的多款安全 Agent。">
   <link rel="canonical" href="https://binary-1024.github.io/">
   <meta property="og:title" content="金文会 · Wenhui Jin">
   <meta property="og:description" content="专注漏洞研究与软件供应链安全。带队研发多款安全 Agent，独立开发无需源码即可核验固件补丁的离线检测引擎。">
@@ -30,7 +30,7 @@
   </script>
   <link rel="preload" href="assets/fonts/profile.woff2?v=9" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/profile.css?v=9">
+  <link rel="stylesheet" href="assets/profile.css?v=10">
 </head>
 <body id="about">
   <a class="skip" href="#intro">跳到个人简介</a>
@@ -89,24 +89,9 @@
       <p class="scope">以编程语言与程序分析为基础，研究代码相似性检测与<a href="#matching">跨架构函数匹配</a>。<span>从源码、中间表示（IR）</span>和二进制中提取控制流与数据流特征，用于开源组件溯源和补丁识别。</p>
       <ol class="experience">
         <li>
-          <span class="period">2015 – 2018</span>
-          <h3>Android 应用安全</h3>
-          <p>复现 Android 已公开的权限管理漏洞，分析应用间的访问边界。参与商用加固方案的逆向分析，开发应用加固工具与代码混淆模块。</p>
-        </li>
-        <li>
-          <span class="period">2017 – 2018</span>
-          <h3>ARM64 二进制重写</h3>
-          <p>参与研发 ARM64 二进制重写工具，在编译后为程序加入保护逻辑。合作发表论文 <a href="#repica">REPICA</a>，研究如何重写 ARM 位置无关代码。</p>
-        </li>
-        <li>
-          <span class="period">2019 – 2021</span>
-          <h3>XNU 内核漏洞挖掘</h3>
-          <p>主持 XNU 内核漏洞检测项目，用 Word2Vec 表示汇编指令，匹配不同编译优化级别下的同源函数。探索用程序切片与 Transformer 识别漏洞。合作开发空指针解引用检测工具 <a href="#npdhunter">NPDHunter</a>。</p>
-        </li>
-        <li>
-          <span class="period">2022 – 2024</span>
-          <h3>智能合约安全</h3>
-          <p>主持以太坊智能合约安全研究，开发 EVM 字节码符号执行工具，追踪多笔交易中的跨合约调用，检测重入漏洞。成果入选 <a href="#usenix">USENIX Security 2023 海报专场</a>。</p>
+          <span class="period">2026</span>
+          <h3>编程 Agent 评测</h3>
+          <p>与合作者研究<a href="#agent-study">编程 Agent 何时验证结果、何时结束任务</a>。通过跨仓库对照实验，比较自动检查与多轮自查的效果，公开数据与复现代码。</p>
         </li>
         <li>
           <span class="period">2024 至今</span>
@@ -114,9 +99,24 @@
           <p>带领团队建设漏洞与投毒情报库，梳理开源组件、源码仓库与发行包的对应关系。将可达性分析接入构建流水线，拦截新增且可达的高危漏洞，按升级风险分批修复存量漏洞。</p>
         </li>
         <li>
-          <span class="period">2026</span>
-          <h3>编程 Agent 评测</h3>
-          <p>与合作者研究<a href="#agent-study">编程 Agent 何时验证结果、何时结束任务</a>。通过跨仓库对照实验，比较自动检查与多轮自查的效果，公开数据与复现代码。</p>
+          <span class="period">2022 – 2024</span>
+          <h3>智能合约安全</h3>
+          <p>主持以太坊智能合约安全研究，开发 EVM 字节码符号执行工具，追踪多笔交易中的跨合约调用，检测重入漏洞。成果入选 <a href="#usenix">USENIX Security 2023 海报专场</a>。</p>
+        </li>
+        <li>
+          <span class="period">2019 – 2021</span>
+          <h3>XNU 内核漏洞挖掘</h3>
+          <p>主持 XNU 内核漏洞检测项目，用 Word2Vec 表示汇编指令，匹配不同编译优化级别下的同源函数。探索用程序切片与 Transformer 识别漏洞。合作开发空指针解引用检测工具 <a href="#npdhunter">NPDHunter</a>。</p>
+        </li>
+        <li>
+          <span class="period">2017 – 2018</span>
+          <h3>ARM64 二进制重写</h3>
+          <p>参与研发 ARM64 二进制重写工具，在编译后为程序加入保护逻辑。合作发表论文 <a href="#repica">REPICA</a>，研究如何重写 ARM 位置无关代码。</p>
+        </li>
+        <li>
+          <span class="period">2015 – 2018</span>
+          <h3>Android 应用安全</h3>
+          <p>复现 Android 已公开的权限管理漏洞，分析应用间的访问边界。参与商用加固方案的逆向分析，开发应用加固工具与代码混淆模块。</p>
         </li>
       </ol>
     </section>
@@ -276,7 +276,14 @@
     <section id="education" aria-labelledby="history">
       <h2 id="history">教育经历 <span lang="en">Education</span></h2>
       <ul class="schools">
-        <li><span>2016 – 2024</span><h3>汉阳大学</h3><p>计算机科学与工程 · 工学博士</p></li>
+        <li>
+          <span>2016 – 2024</span>
+          <div class="university">
+            <h3 lang="en">Hanyang University</h3>
+            <a class="ranking" href="https://www.newshyu.com/news/articleView.html?idxno=1024963" hreflang="ko" aria-label="QS 155（2027），查看学校发布的世界大学排名公告">QS 155（2027）</a>
+          </div>
+          <p>计算机科学与工程 · 工学博士</p>
+        </li>
         <li><span>2014 – 2015</span><h3>成均馆大学</h3><p>国际语学院 · 韩语研修</p></li>
         <li><span>2009 – 2013</span><h3>黑龙江大学</h3><p>软件工程 · 工学学士</p></li>
       </ul>
