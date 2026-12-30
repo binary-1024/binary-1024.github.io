@@ -4,140 +4,159 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f8f1">
-  <title>人工智能书房 · binary-1024</title>
-  <meta name="description" content="四册交互图谱与一本工程笔记。从人工智能史，读到 Agent 与软件供应链安全。浏览 AI Agent 演进树、人工智能演进图谱、Agent 评测与验证、软件供应链安全演进史和慢慢思考。">
+  <title>金文会 · Wenhui Jin | 软件安全研究</title>
+  <meta name="description" content="金文会（Wenhui Jin），汉阳大学计算机科学与工程博士。研究程序与二进制分析、软件供应链安全和智能体评测。个人论文、开源研究与知识库。">
   <link rel="canonical" href="https://binary-1024.github.io/">
-  <meta property="og:title" content="人工智能书房 · binary-1024">
-  <meta property="og:description" content="四册交互图谱与一本工程笔记。从人工智能史，读到 Agent 与软件供应链安全。">
-  <meta property="og:type" content="website">
+  <meta property="og:title" content="金文会 · Wenhui Jin">
+  <meta property="og:description" content="软件安全研究者。关于程序与二进制分析、软件供应链安全和智能体评测的研究与写作。">
+  <meta property="og:type" content="profile">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://binary-1024.github.io/">
-  <meta property="og:image" content="https://binary-1024.github.io/assets/cover.png">
+  <meta property="og:image" content="https://binary-1024.github.io/assets/profile.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="人工智能书房，一叶帆船驶过青山之间的湖面">
+  <meta property="og:image:alt" content="金文会 · Wenhui Jin，软件安全研究者。插画中的书桌面向湖面与远山。">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="assets/book.svg">
-  <link rel="preload" href="assets/fonts/song.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/reader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/library.css?v=4">
+  <link rel="icon" type="image/svg+xml" href="assets/jin.svg">
+  <script>
+    // Preserve links shared before the library moved off the root page.
+    function openLibraryBookmark() {
+      if (['#books', '#catalogue', '#questions', '#selection'].includes(location.hash)) {
+        location.replace('library/' + location.search + location.hash);
+      }
+    }
+    openLibraryBookmark();
+    window.addEventListener('hashchange', openLibraryBookmark);
+  </script>
+  <link rel="preload" href="assets/fonts/profile.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/profile.css">
 </head>
-<body id="top">
-  <a class="skip" href="#books">跳到书目</a>
+<body id="about">
+  <a class="skip" href="#intro">跳到个人介绍</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24">
       <path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M7 5h12v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+    </symbol>
   </svg>
   <header>
     <div class="wrap mast">
-      <a href="./" aria-label="binary-1024 首页" class="signature">
-        <img src="assets/book.svg" width="36" height="36" alt="">
-        binary-1024
+      <a class="signature" href="./" aria-label="金文会的个人首页">
+        <img src="assets/jin.svg" width="34" height="34" alt="">binary-1024
       </a>
       <nav aria-label="主导航">
-        <a href="#books">书目总览</a>
-        <a href="#questions">问题选读</a>
-        <a class="profile" href="https://github.com/binary-1024" aria-label="binary-1024 的 GitHub 主页">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
-            <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56l-.02-2.17c-3.22.7-3.9-1.36-3.9-1.36-.53-1.35-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.26 3.39.96.1-.75.41-1.26.74-1.55-2.57-.29-5.28-1.28-5.28-5.73 0-1.26.45-2.3 1.19-3.11-.12-.3-.51-1.47.11-3.07.74-.23 2.35.65 3.19 1.19A11.17 11.17 0 0 1 12 6.3c.99 0 1.97.13 2.9.39.84-.54 2.44-1.42 3.18-1.19.62 1.6.23 2.77.12 3.07.73.81 1.18 1.85 1.18 3.11 0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.15l-.01 3.19c0 .31.2.67.8.56A11.61 11.61 0 0 0 12 .7Z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
+        <a href="#about">关于我</a>
+        <a href="#research">研究<span>方向</span></a>
+        <a href="#papers">论文<span>与开源</span></a>
+        <a href="#education">教育<span>经历</span></a>
+        <a class="library" href="library/"><svg aria-hidden="true"><use href="#book"/></svg>知识库</a>
       </nav>
     </div>
   </header>
-  <main class="wrap">
-    <div class="intro">
-      <div class="copy">
-        <div class="eyebrow" lang="en">AI Library</div>
-        <h1>人工智能书房</h1>
-        <p>四册交互图谱，一本工程笔记。<br>从人工智能史，读到 Agent 与软件供应链安全。</p>
-      </div>
-      <img class="landscape" src="assets/landscape.webp" alt="" width="1740" height="680" fetchpriority="high">
-    </div>
 
-    <section id="books" aria-labelledby="catalogue">
-      <h2 id="catalogue">书目总览</h2>
-      <ul class="shelf">
-        <li class="agent">
-          <a href="https://binary-1024.github.io/agent-evolution/">
-            <div class="label">第一册 <span lang="en">Agent Atlas</span><svg aria-hidden="true"><use href="#arrow"/></svg></div>
-            <img src="assets/tree.svg" width="208" height="112" alt="">
-            <h3>AI Agent 演进树</h3>
-            <p>从反馈控制到多智能体协作，追溯智能体如何学会行动。</p>
+  <main class="wrap">
+    <section id="intro" aria-labelledby="name">
+      <div class="bio">
+        <h1 id="name">金文会 <span lang="en">Wenhui Jin</span></h1>
+        <p class="degree">软件安全研究者 <span>·</span> 计算机科学与工程博士</p>
+        <p class="summary">我在汉阳大学读博时，研究如何在没有源码的情况下读懂一段程序。现在，我主要做软件供应链安全研究，也在探索怎样验证 AI 智能体的工作。</p>
+        <div class="actions">
+          <a class="primary" href="library/">进入知识库 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="github" href="https://github.com/binary-1024">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
+            <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56l-.02-2.17c-3.22.7-3.9-1.36-3.9-1.36-.53-1.35-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.26 3.39.96.1-.75.41-1.26.74-1.55-2.57-.29-5.28-1.28-5.28-5.73 0-1.26.45-2.3 1.19-3.11-.12-.3-.51-1.47.11-3.07.74-.23 2.35.65 3.19 1.19A11.17 11.17 0 0 1 12 6.3c.99 0 1.97.13 2.9.39.84-.54 2.44-1.42 3.18-1.19.62 1.6.23 2.77.12 3.07.73.81 1.18 1.85 1.18 3.11 0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.15l-.01 3.19c0 .31.2.67.8.56A11.61 11.61 0 0 0 12 .7Z"/>
+          </svg>
+            GitHub <svg class="external" aria-hidden="true"><use href="#diagonal"/></svg>
           </a>
-        </li>
-        <li class="ai">
-          <a href="https://binary-1024.github.io/agent-evolution/ai/">
-            <div class="label">第二册 <span lang="en">AI Atlas</span><svg aria-hidden="true"><use href="#arrow"/></svg></div>
-            <img src="assets/globe.svg" width="208" height="112" alt="">
-            <h3>人工智能演进图谱</h3>
-            <p>对照视觉、语言与推理的历史，看不同技术如何协作。</p>
-          </a>
-        </li>
-        <li class="eval">
-          <a href="https://binary-1024.github.io/agent-evolution/evals/">
-            <div class="label">第三册 <span lang="en">Eval Atlas</span><svg aria-hidden="true"><use href="#arrow"/></svg></div>
-            <img src="assets/balance.svg" width="208" height="112" alt="">
-            <h3>Agent 评测与验证</h3>
-            <p>回放任务记录，改写验收规则，看看哪些错误会被漏掉。</p>
-          </a>
-        </li>
-        <li class="chain">
-          <a href="https://binary-1024.github.io/supply-chain-evolution/">
-            <div class="label">第四册 <span lang="en">Chain Atlas</span><svg aria-hidden="true"><use href="#arrow"/></svg></div>
-            <img src="assets/chain.svg" width="208" height="112" alt="">
-            <h3>软件供应链安全<span>演进史</span></h3>
-            <p>从开源软件到模型和 Agent，追溯漏洞、攻击与投毒风险。</p>
-          </a>
-        </li>
-        <li class="notes">
-          <a href="https://binary-1024.github.io/slow-thinking-agent/">
-            <div class="label">工程笔记 <span lang="en">Field Notes</span><svg aria-hidden="true"><use href="#arrow"/></svg></div>
-            <img src="assets/notes.svg" width="208" height="112" alt="">
-            <h3>慢慢思考</h3>
-            <p>从 Agent 开发中的难题出发，回看架构设计中的取舍。</p>
-          </a>
-        </li>
-      </ul>
+        </div>
+      </div>
+      <img class="study" src="assets/study.webp" alt="" width="1600" height="1000" fetchpriority="high">
     </section>
 
-    <section id="questions" aria-labelledby="selection">
-      <h2 id="selection">问题选读</h2>
-      <ul class="list">
-        <li class="agent"><a href="https://binary-1024.github.io/agent-evolution/read/collective.html#node-swarm">
-          <span>Agent 演进树</span>一通电话转了两次，算三路并行吗？
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a></li>
-        <li class="ai"><a href="https://binary-1024.github.io/agent-evolution/ai/#cross/cup">
-          <span>人工智能演进图谱</span>让机器人递来一只红杯，需要哪些能力？
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a></li>
-        <li class="eval"><a href="https://binary-1024.github.io/agent-evolution/evals/#case/refund/audit">
-          <span>评测与验证</span>退款金额对了，为什么还算失败？
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a></li>
-        <li class="chain"><a href="https://binary-1024.github.io/supply-chain-evolution/#case/readonly">
-          <span>软件供应链安全</span>工具自称只读，Agent 就能直接调用吗？
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a></li>
-        <li class="chain"><a href="https://binary-1024.github.io/supply-chain-evolution/#risk">
-          <span>供应链风险</span>从开源包到大模型和 Agent，投毒究竟改了什么？
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a></li>
-        <li class="notes"><a href="https://binary-1024.github.io/slow-thinking-agent/01-journeys/J-001-long-horizon-context-snr.html">
-          <span>慢慢思考</span>Agent 为何会忘记最初的目标？
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a></li>
+    <section id="research" aria-labelledby="focus">
+      <h2 id="focus">研究方向 <span lang="en">Research</span></h2>
+      <div class="topics">
+        <article>
+          <img src="assets/program.svg" width="80" height="65" alt="">
+          <h3>程序与二进制分析</h3>
+          <p>同一段代码，换个编译器，还能认出来吗？我研究如何在不同架构的二进制程序中匹配函数、追踪数据流，定位潜在的内存错误。</p>
+        </article>
+        <article>
+          <img src="assets/supply.svg" width="80" height="65" alt="">
+          <h3>软件供应链安全</h3>
+          <p>版本号没变，补丁打上了吗？我从项目声明的依赖一路查到最终交付的文件，核对产品里有哪些组件、哪些修复真正生效。</p>
+        </article>
+        <article>
+          <img src="assets/verify.svg" width="80" height="65" alt="">
+          <h3>智能体评测</h3>
+          <p>编程智能体说「完成了」，还有什么没做？我回看长期项目的执行记录，用独立测试检查智能体停下时遗漏了哪些任务。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="papers" aria-labelledby="publications">
+      <h2 id="publications">论文与开源 <span lang="en">Publications</span></h2>
+      <ol class="works">
+        <li>
+          <div class="venue"><time>2026</time> arXiv 预印本</div>
+          <div class="reference">
+            <a class="paper" href="https://arxiv.org/abs/2612.31933" lang="en">The Verification–Stopping Asymmetry in Long-Horizon Coding Agents: A Longitudinal Single-Practitioner Multi-Agent Field Study and Controlled Multi-Repository Agent Ablation<svg class="external" aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <p lang="en"><strong>Wenhui Jin</strong>, Wutong Sun</p>
+            <p class="detail">我们跟踪了一名开发者在 28 个项目中使用编程智能体的过程，并做了 210 次跨仓库对照实验。<a href="https://github.com/binary-1024/agentic-coding-field-study">查看数据与复现代码 <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
+          </div>
+        </li>
+        <li>
+          <div class="venue"><time>2023</time> USENIX Security 海报</div>
+          <div class="reference">
+            <a class="paper" href="https://www.usenix.org/conference/usenixsecurity23/poster-session#:~:text=A%20Method%20for%20Detecting%20Various%20Forms%20of%20Re-Entrancy" lang="en">A Method for Detecting Various Forms of Re-Entrancy Vulnerabilities in Ethereum Blockchain Smart Contracts with Multi-Contract Interactions<svg class="external" aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <p lang="en"><strong>Wenhui Jin</strong>, Yuguang Jin, Youngwoong Kim, Heekuck Oh</p>
+          </div>
+        </li>
+        <li>
+          <div class="venue"><time>2021</time> IEEE Access</div>
+          <div class="reference">
+            <a class="paper" href="https://doi.org/10.1109/ACCESS.2021.3091209" lang="en">NPDHunter: Efficient Null Pointer Dereference Vulnerability Detection in Binary<svg class="external" aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <p lang="en"><strong>Wenhui Jin</strong>, Sami Ullah, Dongmin Yoo, Heekuck Oh</p>
+          </div>
+        </li>
+        <li>
+          <div class="venue"><time>2021</time> IEEE Access</div>
+          <div class="reference">
+            <a class="paper" href="https://doi.org/10.1109/ACCESS.2021.3099429" lang="en">Efficient Features for Function Matching in Multi-Architecture Binary Executables<svg class="external" aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <p lang="en">Sami Ullah, <strong>Wenhui Jin</strong>, Heekuck Oh</p>
+          </div>
+        </li>
+        <li>
+          <div class="venue"><time>2018</time> IEEE Access</div>
+          <div class="reference">
+            <a class="paper" href="https://doi.org/10.1109/ACCESS.2018.2868411" lang="en">REPICA: Rewriting Position Independent Code of ARM<svg class="external" aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <p lang="en">Dongsoo Ha, <strong>Wenhui Jin</strong>, Heekuck Oh</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="education" aria-labelledby="history">
+      <h2 id="history">教育经历 <span lang="en">Education</span></h2>
+      <ul class="schools">
+        <li><span>2016 – 2024</span><h3>汉阳大学</h3><p>计算机科学与工程 · 工学博士</p></li>
+        <li><span>2014 – 2015</span><h3>成均馆大学</h3><p>国际语学院 · 韩语研修</p></li>
+        <li><span>2009 – 2013</span><h3>黑龙江大学</h3><p>软件工程 · 工学学士</p></li>
       </ul>
     </section>
   </main>
+
   <footer class="wrap">
-    <a href="https://github.com/binary-1024/binary-1024.github.io" class="source">
-      <img src="assets/book.svg" alt="" width="24" height="24"> 本页源码
-    </a>
-    <a href="#top">回到顶部 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <span>© 金文会 <span lang="en">Wenhui Jin</span></span>
+    <a href="library/">知识库</a>
+    <a href="https://github.com/binary-1024">GitHub</a>
+    <a href="#about">回到顶部 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
 </body>
 </html>

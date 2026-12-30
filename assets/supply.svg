@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 78" stroke="#244f43" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="1.5">
+  <defs>
+    <pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V3" stroke-width="1.2"/></pattern>
+    <g id="box">
+      <path d="M0 0 16-9 32 0 16 9Z" fill="#faf8f0"/>
+      <path d="M0 0v18l16 9 16-9V0L16 9Z" fill="#dfe8db"/>
+      <path d="M0 0v18l16 9V9Z" fill="url(#h)"/>
+      <path d="m7-4 16 9v6l4-2V3L11-6Z" fill="#94b2a1" stroke-width="1"/>
+      <path d="m4 16 7 4"/>
+    </g>
+  </defs>
+  <path d="m1 44 47-27 47 27-47 29Z" stroke-dasharray="2 3" stroke-width=".87"/>
+  <path d="M48 32v9L23 55m25-14 25 14M32 67H64" stroke-width="2"/>
+  <use href="#box" x="32" y="11"/><use href="#box" x="5" y="45"/><use href="#box" x="59" y="45"/>
+  <circle cx="48" cy="41" r="3.8" fill="#b84e2e" stroke="#f9f8f1"/>
+  <circle cx="48" cy="67" r="3.8" fill="#b84e2e" stroke="#f9f8f1"/>
+</svg>
