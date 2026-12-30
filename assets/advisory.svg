@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 78" stroke="#244f43" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <defs>
+    <pattern id="lines" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V3" stroke-width="1.2"/></pattern>
+  </defs>
+  <path d="M5 21h86M5 60h86M18 4v70M76 4v70" stroke-dasharray="1 4" stroke-width=".85"/>
+  <g transform="rotate(-12 40 38)">
+    <rect x="14" y="11" width="43" height="55" rx="2" fill="#dfe8db"/>
+    <rect x="14" y="11" width="43" height="55" rx="2" fill="url(#lines)"/>
+  </g>
+  <path d="M25 7h33l12 12v50H25Z" fill="#f9f8f1"/>
+  <path d="M58 7v12h12Z" fill="#adc2b1"/>
+  <path d="M33 17h16m-16 4h12" stroke-width="2.4"/>
+  <path d="M33 30h28m-28 5h22m-22 5h25m-25 5h14m-14 9h11m-11 4h14" stroke-width="1.1"/>
+  <circle cx="67" cy="53" r="16" fill="#dfe8db"/>
+  <circle cx="67" cy="53" r="12" fill="#f9f8f1"/>
+  <path d="M67 46v8m0 5v.3" stroke="#a34328" stroke-width="3.4"/>
+  <path d="M82 13v10m-5-5h10" stroke-width="1.2"/>
+</svg>

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f8f1">
   <title>金文会 · Wenhui Jin | 软件供应链安全与安全 Agent</title>
-  <meta name="description" content="金文会（Wenhui Jin），软件安全工程师，汉阳大学计算机科学与工程博士。专注漏洞全生命周期，研发离线补丁检测引擎、漏洞研判 Agent、依赖升级工具和 AI 供应链安全审计平台。">
+  <meta name="description" content="金文会（Wenhui Jin），汉阳大学计算机科学与工程博士。带队研发面向漏洞全生命周期的安全 Agent，负责软件供应链安全产品设计与核心研发，独立开发离线补丁检测引擎。">
   <link rel="canonical" href="https://binary-1024.github.io/">
   <meta property="og:title" content="金文会 · Wenhui Jin">
-  <meta property="og:description" content="我做软件供应链安全，带队研发安全 Agent。我的工具帮助工程师核实固件里的补丁，判断漏洞是否影响产品，找出依赖升级时需要改动的代码。">
+  <meta property="og:description" content="收到一条高危漏洞告警，要不要紧急发版？我带队研发了一套软件供应链安全 Agent，帮助工程师从漏洞公告追到交付物里的代码，判断产品是否受影响。">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://binary-1024.github.io/">
@@ -28,9 +28,9 @@
     openLibraryBookmark();
     window.addEventListener('hashchange', openLibraryBookmark);
   </script>
-  <link rel="preload" href="assets/fonts/profile.woff2?v=4" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/profile.woff2?v=5" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/profile.css?v=4">
+  <link rel="stylesheet" href="assets/profile.css?v=5">
 </head>
 <body id="about">
   <a class="skip" href="#intro">跳到个人介绍</a>
@@ -52,7 +52,7 @@
       </a>
       <nav aria-label="主导航">
         <a href="#about">关于我</a>
-        <a href="#research">工具<span>与产品</span></a>
+        <a href="#research">安全<span>&nbsp;Agent 与工具</span></a>
         <a href="#papers">论文<span>与开源</span></a>
         <a href="#education">教育<span>经历</span></a>
         <a class="library" href="library/"><svg aria-hidden="true"><use href="#book"/></svg>知识库</a>
@@ -66,8 +66,8 @@
         <h1 id="name">金文会 <span lang="en">Wenhui Jin</span></h1>
         <p class="degree">软件安全工程师 <span>·</span> 计算机科学与工程博士</p>
         <div class="summary">
-          <p>我做软件供应链安全，带队研发安全 Agent。</p>
-          <p>我用 Rust 独立开发了一套离线补丁检测引擎。即使拿不到源码，安全团队也能核实固件是否打过补丁。需要升级依赖时，我写的兼容性分析工具能提前指出哪些业务代码要改。</p>
+          <p>我带队研发了一套软件供应链安全 Agent。</p>
+          <p>收到一条高危漏洞告警，要不要紧急发版？我们让不同的 Agent 分工核实情报、查验补丁、追踪业务调用。我用 Rust 独立开发的离线补丁检测引擎，还能帮工程师在没有源码时核实固件里的补丁。</p>
         </div>
         <div class="actions">
           <a class="primary" href="library/">进入知识库 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -83,20 +83,34 @@
     </section>
 
     <section id="research" aria-labelledby="focus">
-      <h2 id="focus">安全工具与产品 <span lang="en">Selected Work</span></h2>
+      <h2 id="focus">安全 Agent 与工具 <span lang="en">Selected Work</span></h2>
       <div class="topics">
+        <article>
+          <img src="assets/advisory.svg" width="80" height="65" alt="">
+          <div>
+            <h3>漏洞情报核验 Agent</h3>
+            <p>一份公告可能只提到项目名，而这个项目发布了几十个包。Agent 对照公告原文、发布记录和修复提交，核实哪些包受影响，再按维护分支列出对应的版本。</p>
+          </div>
+        </article>
         <article>
           <img src="assets/program.svg" width="80" height="65" alt="">
           <div>
-            <h3>离线补丁检测引擎</h3>
-            <p>两份固件版本号相同，可能只有一份打过补丁。引擎比对源码或二进制中的关键逻辑，识别移植到旧分支的修复。遇到编译差异过大、证据不足的情况，就保留告警供人工复核。</p>
+            <h3>补丁核验 Agent</h3>
+            <p>两份固件版本号相同，可能只有一份打过补丁。针对情报核验时找到的上游补丁，Agent 可以调用离线引擎，比对源码或二进制里的关键改动，确认修复是否移植到了旧分支。</p>
           </div>
         </article>
         <article>
           <img src="assets/verify.svg" width="80" height="65" alt="">
           <div>
-            <h3>漏洞研判 Agent</h3>
-            <p>一份公告指向整个项目，漏洞却可能只影响一个子模块。Agent 核对实际发布的软件包，追踪业务调用路径，结合隔离环境中的可利用性验证结果，给出影响判断、依据和修复建议。</p>
+            <h3>漏洞可达性分析 Agent</h3>
+            <p>产品引入了一个有漏洞的库，业务代码可能只用了另一个接口。Agent 直接分析源码或应用包，追踪从业务入口到漏洞函数的调用路径。确认可达后，我们会在隔离环境中单独验证可利用性。</p>
+          </div>
+        </article>
+        <article>
+          <img src="assets/review.svg" width="80" height="65" alt="">
+          <div>
+            <h3>漏洞豁免复核 Agent</h3>
+            <p>上游修订了漏洞公告，哪些曾经排除的告警需要再查一次？我们为每次豁免保留了当时的依据。Agent 对照新旧证据，找出受影响的记录，交给工程师复审。</p>
           </div>
         </article>
         <article>
@@ -129,11 +143,11 @@
         </section>
         <section>
           <h3>漏洞全生命周期</h3>
-          <p>依赖清单里列着某个包，交付物中却没有它的代码，这是我处理过的一类误报。我和团队把漏洞情报与实际构建产物关联起来，核实受影响的范围，再根据可利用性验证结果安排修复，最后复查交付版本。</p>
+          <p>我从处理漏洞误报开始做软件供应链安全，后来负责安全 Agent 的产品设计与核心研发。我们让各个 Agent 保留公告原文、代码位置和验证结果，用独立工具复核关键判断。工程师据此选择升级依赖还是移植补丁，发版前再检查修复是否进入交付包。</p>
         </section>
         <section>
           <h3>安全 Agent 与评测</h3>
-          <p>我把读公告、追溯版本和代码变更的工作交给 Agent，用独立工具复核它的判断。为了比较不同版本的表现，我基于 CyberGym 开发了盲测平台。我和合作者还研究了<a href="#agent-study">编程 Agent 为什么会过早结束任务</a>，并公开了数据和复现代码。</p>
+          <p>为了检验不同版本的安全 Agent 能否在陌生项目里独立完成任务，我基于 CyberGym 开发了盲测平台。我和合作者还研究了<a href="#agent-study">编程 Agent 为什么会过早结束任务</a>，并公开了数据和复现代码。</p>
         </section>
       </div>
     </section>

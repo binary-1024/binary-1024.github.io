@@ -1,6 +1,6 @@
 # 金文会 · Wenhui Jin
 
-[个人首页](https://binary-1024.github.io/) · [安全工具与产品](https://binary-1024.github.io/#research) · [从程序分析到安全 Agent](https://binary-1024.github.io/#practice) · [论文与开源](https://binary-1024.github.io/#papers) · [教育经历](https://binary-1024.github.io/#education)
+[个人首页](https://binary-1024.github.io/) · [安全 Agent 与工具](https://binary-1024.github.io/#research) · [从程序分析到安全 Agent](https://binary-1024.github.io/#practice) · [论文与开源](https://binary-1024.github.io/#papers) · [教育经历](https://binary-1024.github.io/#education)
 
 ## 知识库 · 人工智能书房
 

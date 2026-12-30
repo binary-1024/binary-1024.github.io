@@ -1,6 +1,6 @@
 @font-face {
   font-family: Song;
-  src: url("fonts/profile.woff2?v=4") format("woff2");
+  src: url("fonts/profile.woff2?v=5") format("woff2");
   font-weight: 640;
   font-display: swap;
 }
@@ -73,7 +73,7 @@ h1 span { font: italic 425 .5em/1 var(--roman); color: var(--pine); letter-spaci
 h2 { font: 640 28px/1.4 var(--song); gap: 14px }
 h2 span { font: italic 425 21px/1 var(--roman); letter-spacing: -.01em; color: var(--muted); padding-top: 6px }
 h2::after { content: ""; flex: 1; margin-left: 9px; height: 1px; background-color: var(--rule) }
-#practice h2, h3 { font-family: var(--roman), var(--song) }
+#research h2, #practice h2, h3 { font-family: var(--roman), var(--song) }
 h3 { font-size: clamp(20px, 1.58vw, 23px); font-weight: 640; line-height: 1.45 }
 .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5.5%; margin-top: 4px }
 article { display: grid; grid-template-columns: 76px 1fr; align-items: start; gap: 22px; padding-block: 28px }
