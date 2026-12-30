@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f8f1">
-  <title>金文会 · Wenhui Jin | 软件供应链安全与安全 Agent</title>
-  <meta name="description" content="金文会（Wenhui Jin），汉阳大学计算机科学与工程博士。带队研发面向漏洞全生命周期的安全 Agent，负责软件供应链安全产品设计与核心研发，独立开发离线补丁检测引擎。">
+  <title>金文会 · Wenhui Jin | 供应链安全治理与安全 Agent</title>
+  <meta name="description" content="金文会（Wenhui Jin），汉阳大学计算机科学与工程博士。带队研发面向漏洞全生命周期的安全 Agent，独立开发离线补丁检测引擎。用合同助手的上线决策，讲解开源软件、大模型与 Agent 的供应链安全治理。">
   <link rel="canonical" href="https://binary-1024.github.io/">
   <meta property="og:title" content="金文会 · Wenhui Jin">
-  <meta property="og:description" content="收到一条高危漏洞告警，要不要紧急发版？我带队研发了一套软件供应链安全 Agent，帮助工程师从漏洞公告追到交付物里的代码，判断产品是否受影响。">
+  <meta property="og:description" content="公司的合同，能交给这款 AI 助手吗？从容器镜像、模型权重到 MCP 服务，看看我如何判断风险，以及我和团队为此开发的安全工具。">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://binary-1024.github.io/">
@@ -28,9 +28,10 @@
     openLibraryBookmark();
     window.addEventListener('hashchange', openLibraryBookmark);
   </script>
-  <link rel="preload" href="assets/fonts/profile.woff2?v=5" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/profile.woff2?v=6" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/profile.css?v=5">
+  <link rel="stylesheet" href="assets/profile.css?v=6">
+  <script src="assets/governance.js?v=1" defer></script>
 </head>
 <body id="about">
   <a class="skip" href="#intro">跳到个人介绍</a>
@@ -52,7 +53,8 @@
       </a>
       <nav aria-label="主导航">
         <a href="#about">关于我</a>
-        <a href="#research">安全<span>&nbsp;Agent 与工具</span></a>
+        <a href="#governance">治理<span>案例</span></a>
+        <a href="#research"><span>安全</span>工具</a>
         <a href="#papers">论文<span>与开源</span></a>
         <a href="#education">教育<span>经历</span></a>
         <a class="library" href="library/"><svg aria-hidden="true"><use href="#book"/></svg>知识库</a>
@@ -67,7 +69,7 @@
         <p class="degree">软件安全工程师 <span>·</span> 计算机科学与工程博士</p>
         <div class="summary">
           <p>我带队研发了一套软件供应链安全 Agent。</p>
-          <p>收到一条高危漏洞告警，要不要紧急发版？我们让不同的 Agent 分工核实情报、查验补丁、追踪业务调用。我用 Rust 独立开发的离线补丁检测引擎，还能帮工程师在没有源码时核实固件里的补丁。</p>
+          <p>一个开源库出了漏洞，哪些产品要紧急发版？一个自称只读的插件，会把合同发到哪里？我用 Rust 独立开发了离线补丁检测引擎，也和团队一起做漏洞情报核验、大模型安全检测和 Agent 工具审计。</p>
         </div>
         <div class="actions">
           <a class="primary" href="library/">进入知识库 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -82,49 +84,85 @@
       <img class="study" src="assets/study.webp" alt="" width="1600" height="1000" fetchpriority="high">
     </section>
 
+    <section id="governance" aria-labelledby="governance-title">
+      <h2 id="governance-title">供应链安全治理 <span lang="en">In Practice</span></h2>
+      <div class="casebook">
+        <div>
+          <h3>公司的合同，能交给这款 AI 助手吗？</h3>
+          <p class="case-intro" hidden>假设它要解析文档、加载模型，还能调用外部工具。切换下面三项，看看什么会改变上线决定。</p>
+          <div id="choices"></div>
+          <noscript>
+            <p>我先用软件成分分析确认交付物中有哪些依赖，再检查模型权重的来源和使用许可，最后核对插件的权限与合同去向。</p>
+            <a href="https://binary-1024.github.io/supply-chain-evolution/#risk">阅读供应链风险案例</a>
+          </noscript>
+        </div>
+        <div class="case-note" aria-live="polite" aria-atomic="true" hidden>
+          <div class="case-context"></div>
+          <h3></h3>
+          <p class="case-facts"></p>
+          <p class="case-action"></p>
+          <a class="case-more"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
     <section id="research" aria-labelledby="focus">
       <h2 id="focus">安全 Agent 与工具 <span lang="en">Selected Work</span></h2>
       <div class="topics">
-        <article>
+        <article id="intel">
           <img src="assets/advisory.svg" width="80" height="65" alt="">
           <div>
             <h3>漏洞情报核验 Agent</h3>
             <p>一份公告可能只提到项目名，而这个项目发布了几十个包。Agent 对照公告原文、发布记录和修复提交，核实哪些包受影响，再按维护分支列出对应的版本。</p>
           </div>
         </article>
-        <article>
+        <article id="patch">
           <img src="assets/program.svg" width="80" height="65" alt="">
           <div>
             <h3>补丁核验 Agent</h3>
             <p>两份固件版本号相同，可能只有一份打过补丁。针对情报核验时找到的上游补丁，Agent 可以调用离线引擎，比对源码或二进制里的关键改动，确认修复是否移植到了旧分支。</p>
           </div>
         </article>
-        <article>
+        <article id="reachability">
           <img src="assets/verify.svg" width="80" height="65" alt="">
           <div>
             <h3>漏洞可达性分析 Agent</h3>
             <p>产品引入了一个有漏洞的库，业务代码可能只用了另一个接口。Agent 直接分析源码或应用包，追踪从业务入口到漏洞函数的调用路径。确认可达后，我们会在隔离环境中单独验证可利用性。</p>
           </div>
         </article>
-        <article>
+        <article id="review">
           <img src="assets/review.svg" width="80" height="65" alt="">
           <div>
             <h3>漏洞豁免复核 Agent</h3>
             <p>上游修订了漏洞公告，哪些曾经排除的告警需要再查一次？我们为每次豁免保留了当时的依据。Agent 对照新旧证据，找出受影响的记录，交给工程师复审。</p>
           </div>
         </article>
-        <article>
+        <article id="upgrade">
           <img src="assets/supply.svg" width="80" height="65" alt="">
           <div>
             <h3>依赖升级与兼容性分析工具</h3>
             <p>升级一个依赖可能牵动多个业务模块。工具会推荐包含漏洞修复的最低可用版本，并列出不兼容的 Java API 及其在业务代码中的调用位置，让开发者在升级前就能估算成本。</p>
           </div>
         </article>
-        <article>
+        <article id="audit">
           <img src="assets/audit.svg" width="80" height="65" alt="">
           <div>
             <h3>Skill 与 MCP 安全审计平台</h3>
             <p>一个声明「只读」的工具，可能包含写文件的代码。我开发的审计平台将文档声明与代码中的资源访问行为逐项比对，把差异定位到具体代码片段，供团队在接入前审查。</p>
+          </div>
+        </article>
+        <article id="license">
+          <img src="assets/license.svg" width="80" height="65" alt="">
+          <div>
+            <h3>开源许可证复核 Agent</h3>
+            <p>一个项目可能同时包含自研代码和多份第三方代码。我指导团队开发的 Agent 逐项核对许可文本，标出哪些条款只适用于特定文件，把原文和适用范围交给合规人员确认。</p>
+          </div>
+        </article>
+        <article id="model">
+          <img src="assets/model.svg" width="80" height="65" alt="">
+          <div>
+            <h3>大模型文件与框架安全检测</h3>
+            <p>加载一份模型权重时，程序还会执行哪些代码？我负责模型文件和 AI 框架的安全检测，分别检查文件中可疑的反序列化行为，以及加载这些文件的框架是否受已知漏洞影响。</p>
           </div>
         </article>
       </div>

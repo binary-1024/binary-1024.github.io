@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 78" stroke="#244f43" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <defs>
+    <pattern id="shade" width="3" height="3" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><path d="M0 0v3" stroke-width="1.4"/></pattern>
+    <g id="pan">
+      <path d="M0 0-15 31H15L0 0V31" stroke-width="1.1"/>
+      <path d="M-15 31Q0 49 15 31Z" fill="#dfe8db"/>
+      <path d="M-15 31Q0 49 15 31Z" fill="url(#shade)"/>
+      <circle r="2.5" fill="#f9f8f1"/>
+    </g>
+  </defs>
+  <path d="M4 67h88M20 10v56M76 10v56M5 22h86M10 48h76" stroke-dasharray="1 4" stroke-width=".85"/>
+  <path d="M48 7 45 58l-6 4h18l-6-4Z" fill="#c7d7c7"/>
+  <path d="m38 62-7 6h34l-7-6Z" fill="url(#shade)"/>
+  <path d="M20 22Q44 20 48 15q4 5 28 7" stroke-width="2.4"/>
+  <path d="m48 11 7 7-7 7-7-7Z" fill="#f9f8f1"/>
+  <circle cx="48" cy="18" r="2.5" stroke="#a34328" fill="#a34328"/>
+  <use href="#pan" x="20" y="22"/><use href="#pan" x="76" y="22"/>
+</svg>
