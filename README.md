@@ -1,6 +1,6 @@
 # 金文会 · Wenhui Jin
 
-[个人首页](https://binary-1024.github.io/) · [供应链安全治理](https://binary-1024.github.io/#governance) · [安全 Agent 与工具](https://binary-1024.github.io/#research) · [从程序分析到安全 Agent](https://binary-1024.github.io/#practice) · [论文与开源](https://binary-1024.github.io/#papers) · [教育经历](https://binary-1024.github.io/#education)
+[个人首页](https://binary-1024.github.io/) · [供应链安全治理](https://binary-1024.github.io/#governance) · [安全 Agent 与工具](https://binary-1024.github.io/#research) · [研究方向](https://binary-1024.github.io/#practice) · [论文与开源](https://binary-1024.github.io/#papers) · [教育经历](https://binary-1024.github.io/#education)
 
 ## 供应链安全治理
 

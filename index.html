@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f8f1">
-  <title>金文会 · Wenhui Jin | 供应链安全治理与安全 Agent</title>
-  <meta name="description" content="金文会（Wenhui Jin），汉阳大学计算机科学与工程博士。带队研发面向漏洞全生命周期的安全 Agent，独立开发离线补丁检测引擎。从事开源软件、大模型与 Agent 的供应链安全治理，涵盖合规、漏洞、投毒与攻防验证。">
+  <title>金文会 · Wenhui Jin | 软件供应链安全与程序分析</title>
+  <meta name="description" content="金文会（Wenhui Jin），软件安全工程师，汉阳大学计算机科学与工程博士。带领团队研发软件供应链安全 Agent，独立开发离线补丁检测引擎。研究方向包括程序分析、漏洞挖掘与 Agent 评测。">
   <link rel="canonical" href="https://binary-1024.github.io/">
   <meta property="og:title" content="金文会 · Wenhui Jin">
-  <meta property="og:description" content="我带队研发了一套软件供应链安全 Agent，也用 Rust 独立开发了离线补丁检测引擎。这里记录我在开源软件、大模型和 Agent 安全治理中的工程实践。">
+  <meta property="og:description" content="专注软件供应链安全与程序分析。带领团队研发面向漏洞全生命周期的安全 Agent，独立开发可直接核验固件补丁的离线检测引擎。">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://binary-1024.github.io/">
@@ -28,12 +28,12 @@
     openLibraryBookmark();
     window.addEventListener('hashchange', openLibraryBookmark);
   </script>
-  <link rel="preload" href="assets/fonts/profile.woff2?v=7" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/profile.woff2?v=8" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/profile.css?v=7">
+  <link rel="stylesheet" href="assets/profile.css?v=8">
 </head>
 <body id="about">
-  <a class="skip" href="#intro">跳到个人介绍</a>
+  <a class="skip" href="#intro">跳到个人简介</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24">
       <path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -51,7 +51,7 @@
         <img src="assets/jin.svg" width="34" height="34" alt="">binary-1024
       </a>
       <nav aria-label="主导航">
-        <a href="#about">关于我</a>
+        <a href="#about">简介</a>
         <a href="#governance">治理<span>实践</span></a>
         <a href="#research"><span>安全</span>工具</a>
         <a href="#papers">论文<span>与开源</span></a>
@@ -67,8 +67,9 @@
         <h1 id="name">金文会 <span lang="en">Wenhui Jin</span></h1>
         <p class="degree">软件安全工程师 <span>·</span> 计算机科学与工程博士</p>
         <div class="summary">
-          <p>我带队研发了一套软件供应链安全 Agent。</p>
-          <p>两份固件的版本号相同，却可能只有一份打过补丁。为了查清这类误报，我用 Rust 独立开发了离线补丁检测引擎。即使拿不到源码，工程师也能直接在二进制文件里核实修复。</p>
+          <p>软件供应链安全与程序分析</p>
+          <p>带领团队研发了一套面向<span>漏洞全生命周期的</span><strong>安全 Agent</strong>，支持<span>漏洞情报核验</span>、<span>可利用性验证</span>与修复决策。</p>
+          <p>用 Rust 独立开发<strong>离线补丁检测引擎</strong>，<span>无需源码</span>即可核实固件是否包含指定补丁。</p>
         </div>
         <div class="actions">
           <a class="primary" href="library/">进入知识库 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -84,8 +85,8 @@
     </section>
 
     <section id="governance" aria-labelledby="governance-title">
-      <h2 id="governance-title">供应链安全治理 <span lang="en">In Practice</span></h2>
-      <p class="scope">我用软件成分分析确认哪些开源组件进入了二进制文件和容器镜像，也追溯模型权重的来源，核查 Agent 的实际权限。</p>
+      <h2 id="governance-title">供应链安全治理 <span lang="en">Supply Chain Security</span></h2>
+      <p class="scope">软件成分分析涵盖源码、二进制文件和容器镜像。模型安全审查追溯数据与权重的来源，Agent 审计核实工具权限与实际行为。</p>
       <table class="governance" aria-labelledby="governance-title">
         <thead>
           <tr>
@@ -98,24 +99,24 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row">开源软件<small>功能库 · 独立服务 · 应用程序</small></th>
-            <td><span aria-hidden="true">合规</span>按交付方式核对许可义务</td>
-            <td><span aria-hidden="true">漏洞</span>确认受影响版本和补丁状态</td>
+            <th scope="row">开源软件<small>依赖库 · 独立服务 · 应用程序</small></th>
+            <td><span aria-hidden="true">合规</span>按分发方式核对许可义务</td>
+            <td><span aria-hidden="true">漏洞</span>核实受影响版本与补丁状态</td>
             <td><span aria-hidden="true">投毒</span>比对源码与发行包的差异</td>
-            <td><span aria-hidden="true">攻防</span>验证漏洞在业务中能否触发</td>
+            <td><span aria-hidden="true">攻防</span>验证漏洞在产品中的可利用性</td>
           </tr>
           <tr>
             <th scope="row">开源大模型<small>训练数据 · 模型权重 · 推理框架</small></th>
-            <td><span aria-hidden="true">合规</span>分别核对代码与权重授权</td>
-            <td><span aria-hidden="true">漏洞</span>定位受影响的加载器和框架</td>
-            <td><span aria-hidden="true">投毒</span>追溯异常样本和权重变更</td>
-            <td><span aria-hidden="true">攻防</span>验证加载时执行了哪些代码</td>
+            <td><span aria-hidden="true">合规</span>分别核对代码与权重许可</td>
+            <td><span aria-hidden="true">漏洞</span>排查加载器与推理框架漏洞</td>
+            <td><span aria-hidden="true">投毒</span>追溯异常样本与权重变更</td>
+            <td><span aria-hidden="true">攻防</span>核查模型加载时执行的代码</td>
           </tr>
           <tr>
             <th scope="row">Agent 生态<small>Skill · MCP 服务 · 插件</small></th>
-            <td><span aria-hidden="true">合规</span>核对数据使用和外发授权</td>
-            <td><span aria-hidden="true">漏洞</span>检查插件内嵌的依赖版本</td>
-            <td><span aria-hidden="true">投毒</span>识别更新夹带的指令和脚本</td>
+            <td><span aria-hidden="true">合规</span>核对数据访问与外发授权</td>
+            <td><span aria-hidden="true">漏洞</span>排查插件依赖中的已知漏洞</td>
+            <td><span aria-hidden="true">投毒</span>排查可疑指令与脚本变更</td>
             <td><span aria-hidden="true">攻防</span>验证工具能否越权读写</td>
           </tr>
         </tbody>
@@ -129,79 +130,75 @@
           <img src="assets/advisory.svg" width="80" height="65" alt="">
           <div>
             <h3>漏洞情报核验 Agent</h3>
-            <p>一份公告可能只提到项目名，而这个项目发布了几十个包。Agent 对照公告原文、发布记录和修复提交，核实哪些包受影响，再按维护分支列出对应的版本。</p>
+            <p>交叉核对漏洞公告、发布记录和修复提交，按软件包和维护分支列出受影响的版本范围。</p>
           </div>
         </article>
         <article id="patch">
           <img src="assets/program.svg" width="80" height="65" alt="">
           <div>
             <h3>补丁核验 Agent</h3>
-            <p>厂商常把安全修复移植到仍在维护的旧分支。Agent 可以把上游补丁交给离线引擎，逐项核对源码或二进制里的关键改动，把判断依据留给工程师复查。</p>
+            <p>即使版本号没有变化，也可调用离线引擎比对源码或二进制文件，核实上游补丁是否已移植到旧分支。</p>
           </div>
         </article>
         <article id="reachability">
           <img src="assets/verify.svg" width="80" height="65" alt="">
           <div>
             <h3>漏洞可达性分析 Agent</h3>
-            <p>产品引入了一个有漏洞的库，业务代码可能只用了另一个接口。Agent 直接分析源码或应用包，追踪从业务入口到漏洞函数的调用路径。确认可达后，我们会在隔离环境中单独验证可利用性。</p>
+            <p>无需编译项目，即可从源码或应用包中还原业务入口到漏洞函数的调用路径。确认可达后，在隔离环境中单独验证可利用性。</p>
           </div>
         </article>
         <article id="review">
           <img src="assets/review.svg" width="80" height="65" alt="">
           <div>
             <h3>漏洞豁免复核 Agent</h3>
-            <p>上游修订了漏洞公告，哪些曾经排除的告警需要再查一次？我们为每次豁免保留了当时的依据。Agent 对照新旧证据，找出受影响的记录，交给工程师复审。</p>
+            <p>记录每项豁免的依据。上游修订公告后，自动比对新旧证据，筛出需要工程师重新审查的告警。</p>
           </div>
         </article>
         <article id="upgrade">
           <img src="assets/supply.svg" width="80" height="65" alt="">
           <div>
             <h3>依赖升级与兼容性分析工具</h3>
-            <p>升级一个依赖可能牵动多个业务模块。工具会推荐包含漏洞修复的最低可用版本，并列出不兼容的 Java API 及其在业务代码中的调用位置，让开发者在升级前就能估算成本。</p>
+            <p>推荐包含安全修复的最低可用版本，列出不兼容的 Java API 及其在业务代码中的调用位置，帮助开发者估算升级成本。</p>
           </div>
         </article>
         <article id="audit">
           <img src="assets/audit.svg" width="80" height="65" alt="">
           <div>
             <h3>Skill 与 MCP 安全审计平台</h3>
-            <p>一个声明「只读」的工具，可能包含写文件的代码。我开发的审计平台将文档声明与代码中的资源访问行为逐项比对，把差异定位到具体代码片段，供团队在接入前审查。</p>
+            <p>对照工具文档，检查文件读写与网络请求，将未声明的操作定位到具体代码片段。</p>
           </div>
         </article>
         <article id="license">
           <img src="assets/license.svg" width="80" height="65" alt="">
           <div>
             <h3>开源许可证复核 Agent</h3>
-            <p>一个项目可能同时包含自研代码和多份第三方代码。我指导团队开发的 Agent 逐项核对许可文本，标出哪些条款只适用于特定文件，把原文和适用范围交给合规人员确认。</p>
+            <p>区分项目整体许可与第三方文件的独立授权，标注例外条款的适用范围，保留原文供合规人员复核。</p>
           </div>
         </article>
         <article id="model">
           <img src="assets/model.svg" width="80" height="65" alt="">
           <div>
             <h3>大模型文件与框架安全检测</h3>
-            <p>加载一份模型权重时，程序还会执行哪些代码？我负责模型文件和 AI 框架的安全检测，分别检查文件中可疑的反序列化行为，以及加载这些文件的框架是否受已知漏洞影响。</p>
+            <p>检查模型文件中的可疑反序列化行为，核对模型加载器和推理框架的版本，判断是否受已知漏洞影响。</p>
           </div>
         </article>
       </div>
     </section>
 
     <section id="practice" aria-labelledby="methods">
-      <h2 id="methods">从程序分析到安全 Agent <span lang="en">Background</span></h2>
+      <h2 id="methods">研究方向 <span lang="en">Research</span></h2>
       <div class="experience">
         <section>
-          <h3>漏洞挖掘</h3>
-          <p>在汉阳大学读博期间，我与合作者开发了 <a href="#npdhunter">NPDHunter</a>，用于检测二进制程序中的空指针解引用。后来，我负责多合约交互场景下的重入漏洞检测研究，成果入选 <a href="#usenix">USENIX Security 2023 海报专场</a>。</p>
-        </section>
-        <section>
           <h3>编程语言与程序分析</h3>
-          <p>我把博士期间研究的<a href="#matching">跨架构函数匹配</a>方法用到了软件成分分析中。我从源码、中间表示（IR）和二进制中提取控制流、数据流等特征，通过代码相似性比对，辨认经过改写或重新编译的开源代码。</p>
+          <p>研究<a href="#matching">跨架构函数匹配</a>与代码相似性检测。从源码、中间表示（IR）和二进制中提取控制流与数据流特征，用于开源组件溯源和补丁识别。</p>
         </section>
         <section>
-          <h3>漏洞全生命周期</h3>
-          <p>我从处理漏洞误报开始做软件供应链安全，后来负责安全 Agent 的产品设计与核心研发。我们让各个 Agent 保留公告原文、代码位置和验证结果，用独立工具复核关键判断。工程师据此选择升级依赖还是移植补丁，发版前再检查修复是否进入交付包。</p>
+          <h3>漏洞挖掘</h3>
+          <p>合作开发 <a href="#npdhunter">NPDHunter</a>，检测二进制程序中的空指针解引用漏洞。主持智能合约安全研究，运用符号执行检测跨合约重入漏洞，成果在 <a href="#usenix">USENIX Security 2023 海报专场</a>展示。</p>
         </section>
         <section>
-          <h3>安全 Agent 与评测</h3>
-          <p>为了检验不同版本的安全 Agent 能否在陌生项目里独立完成任务，我基于 CyberGym 开发了盲测平台。我和合作者还研究了<a href="#agent-study">编程 Agent 为什么会过早结束任务</a>，并公开了数据和复现代码。</p>
+          <h3>Agent 评测</h3>
+          <p>基于 CyberGym 独立开发安全 Agent 盲测平台，用同一组任务比较不同版本的表现。合作研究<a href="#agent-study">编程 Agent 何时验证结果、何时结束任务</a>。</p>
         </section>
       </div>
     </section>
@@ -212,9 +209,9 @@
         <li id="agent-study">
           <div class="venue"><time>2026</time> arXiv 预印本</div>
           <div class="reference">
-            <a class="paper" href="https://arxiv.org/abs/2612.31933" lang="en">The Verification–Stopping Asymmetry in Long-Horizon Coding Agents: A Longitudinal Single-Practitioner Multi-Agent Field Study and Controlled Multi-Repository Agent Ablation<svg class="external" aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <a class="paper" href="https://arxiv.org/abs/2612.31933" lang="en">The Verification-Stopping Asymmetry in Long-Horizon Coding Agents: A Longitudinal Single-Practitioner Multi-Agent Field Study and Controlled Multi-Repository Agent Ablation<svg class="external" aria-hidden="true"><use href="#diagonal"/></svg></a>
             <p lang="en"><strong>Wenhui Jin</strong>, Wutong Sun</p>
-            <p class="detail">我们跟踪了一名开发者在 28 个项目中使用编程智能体的过程，并做了 210 次跨仓库对照实验。<a href="https://github.com/binary-1024/agentic-coding-field-study">查看数据与复现代码 <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
+            <p class="detail">跟踪一名开发者在 28 个项目中使用编程 Agent 的过程，并开展 210 次跨仓库对照实验。<a href="https://github.com/binary-1024/agentic-coding-field-study">数据与复现代码 <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
           </div>
         </li>
         <li id="usenix">

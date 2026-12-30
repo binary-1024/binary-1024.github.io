@@ -1,6 +1,6 @@
 @font-face {
   font-family: Song;
-  src: url("fonts/profile.woff2?v=7") format("woff2");
+  src: url("fonts/profile.woff2?v=8") format("woff2");
   font-weight: 640;
   font-display: swap;
 }
@@ -63,8 +63,11 @@ h1 { font: 640 clamp(56px, 5.55vw, 80px)/1.25 var(--song); align-items: baseline
 h1 span { font: italic 425 .5em/1 var(--roman); color: var(--pine); letter-spacing: -.03em }
 .degree { font-size: clamp(17px, 1.34vw, 20px); letter-spacing: .025em; margin: 13px 0 18px; font-weight: 500 }
 .degree span { color: var(--rust); font-weight: 700; margin-inline: .32em }
-.summary { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.95; color: var(--text); max-width: 28em; text-wrap: pretty }
-.summary p:first-child { color: var(--pine); font-weight: 600; margin-bottom: 6px }
+.summary { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.88; color: var(--text); max-width: 28em; text-wrap: balance }
+.summary p:first-child { color: var(--pine); font-weight: 600 }
+.summary p + p { margin-top: 7px }
+.summary :is(span, strong) { white-space: nowrap }
+.summary strong { color: var(--ink); font-weight: 550 }
 .actions { margin-top: 30px; gap: 26px }
 .actions a { min-height: 46px; gap: 10px; font-size: 15px; font-weight: 500 }
 .actions .primary { padding: 8px 20px; border-radius: 5px; background: var(--pine); color: white; gap: 20px }
@@ -80,7 +83,7 @@ h3 { font-size: clamp(20px, 1.58vw, 23px); font-weight: 640; line-height: 1.45 }
   font-size: clamp(15px, 1.2vw, 17px);
   color: var(--text);
   line-height: 1.9;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .governance {
   border-collapse: collapse;
@@ -244,4 +247,5 @@ footer svg { transform: rotate(-90deg); width: 16px }
 }
 @media (max-width: 345px) {
   nav a[href="#education"] { display: none }
+  .summary { font-size: 14px }
 }
