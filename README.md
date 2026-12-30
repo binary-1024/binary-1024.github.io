@@ -1,6 +1,6 @@
 # 金文会 · Wenhui Jin
 
-[个人首页](https://binary-1024.github.io/) · [安全研究与工程实践](https://binary-1024.github.io/#practice) · [供应链安全治理](https://binary-1024.github.io/#governance) · [安全 Agent 与工具](https://binary-1024.github.io/#research) · [论文、开源与写作](https://binary-1024.github.io/#papers) · [教育经历](https://binary-1024.github.io/#education)
+[个人首页](https://binary-1024.github.io/) · [工作经历](https://binary-1024.github.io/#work) · [安全研究与工程实践](https://binary-1024.github.io/#practice) · [供应链安全治理](https://binary-1024.github.io/#governance) · [安全 Agent 与工具](https://binary-1024.github.io/#research) · [论文、开源与写作](https://binary-1024.github.io/#papers) · [教育经历](https://binary-1024.github.io/#education)
 
 软件安全工程师，Hanyang University（[QS 155，2027 年](https://www.newshyu.com/news/articleView.html?idxno=1024963)）计算机科学与工程博士。曾主持 XNU 内核与智能合约漏洞检测研究，独立开发跨架构离线补丁检测引擎，带领团队研发多款安全 Agent。
 

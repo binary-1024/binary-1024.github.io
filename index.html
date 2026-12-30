@@ -28,9 +28,9 @@
     openLibraryBookmark();
     window.addEventListener('hashchange', openLibraryBookmark);
   </script>
-  <link rel="preload" href="assets/fonts/profile.woff2?v=9" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/profile.woff2?v=11" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/profile.css?v=10">
+  <link rel="stylesheet" href="assets/profile.css?v=11">
 </head>
 <body id="about">
   <a class="skip" href="#intro">跳到个人简介</a>
@@ -51,6 +51,7 @@
         <img src="assets/jin.svg" width="34" height="34" alt=""><span>binary-1024</span>
       </a>
       <nav aria-label="主导航">
+        <a href="#work">工作<span>经历</span></a>
         <a href="#practice"><span>安全</span>研究</a>
         <a href="#governance"><span>供应链</span>治理</a>
         <a href="#research"><span>安全</span>工具</a>
@@ -82,6 +83,21 @@
         </div>
       </div>
       <img class="study" src="assets/study.webp" alt="" width="1600" height="1000" fetchpriority="high">
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">工作经历 <span lang="en">Professional Experience</span></h2>
+      <div class="job">
+        <div class="tenure">
+          <p class="period"><time datetime="2024-06">2024.06</time> 至今</p>
+          <p>实习入职，<time datetime="2024-09">同年 9 月</time>转正</p>
+        </div>
+        <div class="position">
+          <h3>上海安势信息技术有限公司</h3>
+          <p class="roles"><span>开源合规团队负责人</span><span>AI4Sec 新产品线负责人</span></p>
+          <p class="job-summary">从排查漏洞误报入手，制定多源情报核验规则。现带领团队研发<span>安全 Agent</span>，帮助工程师从一条告警追溯到受影响的版本和修复提交，核实产品是否已包含补丁。</p>
+        </div>
+      </div>
     </section>
 
     <section id="practice" aria-labelledby="methods">
@@ -116,7 +132,7 @@
         <li>
           <span class="period">2015 – 2018</span>
           <h3>Android 应用安全</h3>
-          <p>复现 Android 已公开的权限管理漏洞，分析应用间的访问边界。参与商用加固方案的逆向分析，开发应用加固工具与代码混淆模块。</p>
+          <p>在实验室实习期间，参与商用 Android 应用加固方案的逆向分析。随后复现已公开的权限管理漏洞，研究应用间的访问边界，开发应用加固工具与代码混淆模块。</p>
         </li>
       </ol>
     </section>

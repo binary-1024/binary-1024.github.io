@@ -1,6 +1,6 @@
 @font-face {
   font-family: Song;
-  src: url("fonts/profile.woff2?v=9") format("woff2");
+  src: url("fonts/profile.woff2?v=11") format("woff2");
   font-weight: 640;
   font-display: swap;
 }
@@ -52,7 +52,7 @@ header { border-bottom: 1px solid var(--rule) }
 .mast { min-height: 78px; justify-content: space-between }
 .signature { font: 560 27px/1 var(--roman); letter-spacing: -.035em; gap: 12px; padding-top: 5px }
 .signature img { margin-top: -5px; transform: rotate(-3deg) }
-nav { gap: clamp(26px, 3vw, 46px); font-size: 15px; letter-spacing: .03em }
+nav { gap: clamp(16px, 2.4vw, 40px); font-size: 15px; letter-spacing: .03em }
 nav a { min-height: 44px; white-space: nowrap }
 nav .library { font-weight: 550; color: var(--pine); gap: 9px }
 nav .library::before { content: ""; border-left: 1px solid #bcc6bb; height: 18px; margin-right: clamp(16px, 2.3vw, 37px) }
@@ -78,6 +78,14 @@ h2 span { font: italic 425 21px/1 var(--roman); letter-spacing: -.01em; color: v
 h2::after { content: ""; flex: 1; margin-left: 9px; height: 1px; background-color: var(--rule) }
 #research h2, h3 { font-family: var(--roman), var(--song) }
 h3 { font-size: clamp(20px, 1.58vw, 23px); font-weight: 640; line-height: 1.45 }
+.job { display: grid; grid-template-columns: 22% 1fr; align-items: baseline; margin-top: 24px }
+.tenure p + p { margin-top: 6px; font-size: 14px; color: var(--muted) }
+.position { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px }
+.roles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 1.6em; font-size: 16px; font-weight: 550; color: var(--pine) }
+.roles span + span { position: relative }
+.roles span + span::before { content: "·"; color: var(--rust); position: absolute; left: -1em }
+.position .job-summary { flex-basis: 100%; text-wrap: balance }
+.job-summary span { white-space: nowrap }
 .scope {
   margin-block: 16px 22px;
   font-size: clamp(15px, 1.2vw, 17px);
@@ -142,10 +150,10 @@ h3 { font-size: clamp(20px, 1.58vw, 23px); font-weight: 640; line-height: 1.45 }
 article { display: grid; grid-template-columns: 76px 1fr; align-items: start; gap: 22px; padding-block: 28px }
 article:nth-child(n+3) { border-top: 1px solid var(--fine) }
 article img { width: 100%; height: auto; margin-top: 1px }
-article p, .experience p, .feature p { color: var(--text); font-size: clamp(15px, 1.1vw, 16px); line-height: 1.88; text-wrap: pretty }
+article p, .experience p, .feature p, .job-summary { color: var(--text); font-size: clamp(15px, 1.1vw, 16px); line-height: 1.88; text-wrap: pretty }
 article p { margin-top: 9px }
 .works li:target { background: #edf1e7; box-shadow: 10px 0 #edf1e7, -10px 0 #edf1e7 }
-#research, #governance, #papers, #education { margin-top: clamp(58px, 5.2vw, 80px) }
+#practice, #research, #governance, #papers, #education { margin-top: clamp(58px, 5.2vw, 80px) }
 .works, .schools { margin-top: 10px }
 .works li, .schools li { display: grid; grid-template-columns: 22% 1fr; padding-block: 25px }
 .works li + li, .schools li + li { border-top: 1px solid var(--fine) }
@@ -176,6 +184,9 @@ footer svg { transform: rotate(-90deg); width: 16px }
   a:hover .external { transform: translate(2px,-2px) }
 }
 @media (max-width: 1100px) {
+  nav { gap: 16px; letter-spacing: 0 }
+  .position { column-gap: 16px }
+  .roles { font-size: 15px }
   .governance thead th:first-child { width: 25% }
   .governance :is(thead, tbody) :is(th, td) { padding-inline: 9px }
   .governance small { font-size: 13px }
@@ -185,13 +196,15 @@ footer svg { transform: rotate(-90deg); width: 16px }
   article { grid-template-columns: 60px 1fr; gap: 16px }
   .experience li { grid-template-columns: 15% 24% 1fr }
   .experience h3, .feature h3 { font-size: 18px }
-  .works li, .feature { grid-template-columns: 25% 1fr }
+  .works li, .feature, .job { grid-template-columns: 25% 1fr }
 }
 @media (max-width: 900px) {
   .mast { min-height: 70px }
   .signature { font-size: 24px; gap: 9px }
   nav { gap: 13px; font-size: 14px; letter-spacing: 0 }
   nav .library::before { margin-right: 10px }
+  nav a[href="#research"] span, nav a[href="#education"] span { display: none }
+  .tenure p + p { font-size: 13px }
   h1 { font-size: 6.1vw }
   .degree { font-size: 16px; letter-spacing: 0; margin-block: 12px }
   .summary { font-size: 15px; line-height: 1.85 }
@@ -223,8 +236,8 @@ footer svg { transform: rotate(-90deg); width: 16px }
   .mast { min-height: 62px }
   .signature { font-size: 22px; gap: 7px }
   .signature img { width: 28px; height: 28px }
-  nav a:not([href="#practice"]) span, nav .library::before { display: none }
-  nav { gap: 16px }
+  nav span, nav .library::before { display: none }
+  nav { gap: 14px }
   nav .library { gap: 5px }
   #intro { display: flex; flex-direction: column; padding: 42px 0 28px; gap: 22px }
   h1 { font-size: clamp(46px, 10vw, 58px); justify-content: center }
@@ -238,14 +251,19 @@ footer svg { transform: rotate(-90deg); width: 16px }
   .topics { display: block; margin-top: 3px }
   article { padding-block: 20px; grid-template-columns: 64px 1fr; gap: 16px }
   article + article { border-top: 1px solid var(--fine) }
-  article p, .experience p, .feature p { margin-top: 6px; font-size: 15px; line-height: 1.8 }
+  .job { display: block; margin-top: 18px }
+  .tenure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 14px; margin-bottom: 8px }
+  .tenure p + p { margin-top: 0 }
+  .position { display: block }
+  .roles { margin-top: 4px }
+  article p, .experience p, .feature p, .job-summary { margin-top: 6px; font-size: 15px; line-height: 1.8 }
   .experience { margin-top: 23px }
   .experience li { grid-template-columns: 1fr auto; padding-left: 19px; row-gap: 0 }
   .experience h3 { grid-column: 1; grid-row: 1 }
   .period { grid-column: 2; grid-row: 1; font-size: 15px; color: var(--muted) }
   .experience p { grid-column: 1 / -1 }
   .feature { display: block; padding-top: 20px }
-  #research, #governance, #papers, #education { margin-top: 38px }
+  #practice, #research, #governance, #papers, #education { margin-top: 38px }
   .works, .schools { margin-top: 4px }
   .works li { display: block; padding-block: 20px }
   .venue { display: flex; align-items: baseline; gap: 12px; margin-bottom: 9px; font-size: 13px }
@@ -261,7 +279,7 @@ footer svg { transform: rotate(-90deg); width: 16px }
 @media (max-width: 540px) {
   .wrap { width: calc(100% - 40px) }
   footer span[lang] { display: none }
-  nav { gap: 11px; font-size: 13px }
+  nav { gap: 9px; font-size: 13px }
   h2:not(#history) span { display: none }
   .signature { font-size: 20px }
   #intro { padding-top: 36px }
@@ -271,7 +289,7 @@ footer svg { transform: rotate(-90deg); width: 16px }
   article { grid-template-columns: 46px 1fr; column-gap: 13px }
   article h3 { font-size: 18px }
 }
-@media (max-width: 475px) {
+@media (max-width: 505px) {
   .signature span { display: none }
   .signature { min-width: 40px; min-height: 44px }
   nav { gap: clamp(9px, calc(9vw - 21px), 20px) }
@@ -281,6 +299,7 @@ footer svg { transform: rotate(-90deg); width: 16px }
   .study { width: calc(100% + 24px) }
 }
 @media (max-width: 380px) {
+  .roles { font-size: 14px; column-gap: 1.35em }
   .governance small { font-size: 12px }
   .governance tbody th { font-size: 17px; gap: 7px }
   .degree { font-size: 14px }
@@ -292,8 +311,10 @@ footer svg { transform: rotate(-90deg); width: 16px }
   .schools span { font-size: 15px }
   footer { gap: 12px }
 }
-@media (max-width: 365px) {
-  nav a[href="#practice"] span { display: none }
+@media (max-width: 360px) {
+  nav { gap: 8px }
+  nav .library svg, .roles span + span::before { display: none }
+  .roles { display: grid }
 }
 @media (max-width: 370px), (min-width: 741px) and (max-width: 810px) {
   .summary br { display: none }
