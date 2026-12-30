@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f8f1">
-  <title>金文会 · Wenhui Jin | 软件供应链安全与程序分析</title>
-  <meta name="description" content="金文会（Wenhui Jin），软件安全工程师，汉阳大学计算机科学与工程博士。带领团队研发软件供应链安全 Agent，独立开发离线补丁检测引擎。研究方向包括程序分析、漏洞挖掘与 Agent 评测。">
+  <title>金文会 · Wenhui Jin | 漏洞研究与软件供应链安全</title>
+  <meta name="description" content="金文会（Wenhui Jin），软件安全工程师，汉阳大学计算机科学与工程博士。曾主持 XNU 内核与智能合约漏洞检测研究，独立开发跨架构离线补丁检测引擎，带领团队研发覆盖漏洞全生命周期的多款安全 Agent。">
   <link rel="canonical" href="https://binary-1024.github.io/">
   <meta property="og:title" content="金文会 · Wenhui Jin">
-  <meta property="og:description" content="专注软件供应链安全与程序分析。带领团队研发面向漏洞全生命周期的安全 Agent，独立开发可直接核验固件补丁的离线检测引擎。">
+  <meta property="og:description" content="专注漏洞研究与软件供应链安全。带队研发多款安全 Agent，独立开发无需源码即可核验固件补丁的离线检测引擎。">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://binary-1024.github.io/">
@@ -28,9 +28,9 @@
     openLibraryBookmark();
     window.addEventListener('hashchange', openLibraryBookmark);
   </script>
-  <link rel="preload" href="assets/fonts/profile.woff2?v=8" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/profile.woff2?v=9" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/profile.css?v=8">
+  <link rel="stylesheet" href="assets/profile.css?v=9">
 </head>
 <body id="about">
   <a class="skip" href="#intro">跳到个人简介</a>
@@ -48,13 +48,13 @@
   <header>
     <div class="wrap mast">
       <a class="signature" href="./" aria-label="金文会的个人首页">
-        <img src="assets/jin.svg" width="34" height="34" alt="">binary-1024
+        <img src="assets/jin.svg" width="34" height="34" alt=""><span>binary-1024</span>
       </a>
       <nav aria-label="主导航">
-        <a href="#about">简介</a>
-        <a href="#governance">治理<span>实践</span></a>
+        <a href="#practice"><span>安全</span>研究</a>
+        <a href="#governance"><span>供应链</span>治理</a>
         <a href="#research"><span>安全</span>工具</a>
-        <a href="#papers">论文<span>与开源</span></a>
+        <a href="#papers">论文<span>与写作</span></a>
         <a href="#education">教育<span>经历</span></a>
         <a class="library" href="library/"><svg aria-hidden="true"><use href="#book"/></svg>知识库</a>
       </nav>
@@ -67,9 +67,9 @@
         <h1 id="name">金文会 <span lang="en">Wenhui Jin</span></h1>
         <p class="degree">软件安全工程师 <span>·</span> 计算机科学与工程博士</p>
         <div class="summary">
-          <p>软件供应链安全与程序分析</p>
-          <p>带领团队研发了一套面向<span>漏洞全生命周期的</span><strong>安全 Agent</strong>，支持<span>漏洞情报核验</span>、<span>可利用性验证</span>与修复决策。</p>
-          <p>用 Rust 独立开发<strong>离线补丁检测引擎</strong>，<span>无需源码</span>即可核实固件是否包含指定补丁。</p>
+          <p>漏洞研究与软件供应链安全</p>
+          <p>曾主持 <span>XNU 内核</span>与智能合约漏洞检测研究。<br>带队研发多款<strong>安全 Agent</strong>，覆盖<span>漏洞全生命周期</span>。</p>
+          <p>用 Rust 独立开发跨架构<strong>离线补丁检测引擎</strong>，<span>无需源码</span>即可核实固件是否包含指定补丁。</p>
         </div>
         <div class="actions">
           <a class="primary" href="library/">进入知识库 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -84,9 +84,46 @@
       <img class="study" src="assets/study.webp" alt="" width="1600" height="1000" fetchpriority="high">
     </section>
 
+    <section id="practice" aria-labelledby="methods">
+      <h2 id="methods">安全研究与工程实践 <span lang="en">Research &amp; Engineering</span></h2>
+      <p class="scope">以编程语言与程序分析为基础，研究代码相似性检测与<a href="#matching">跨架构函数匹配</a>。<span>从源码、中间表示（IR）</span>和二进制中提取控制流与数据流特征，用于开源组件溯源和补丁识别。</p>
+      <ol class="experience">
+        <li>
+          <span class="period">2015 – 2018</span>
+          <h3>Android 应用安全</h3>
+          <p>复现 Android 已公开的权限管理漏洞，分析应用间的访问边界。参与商用加固方案的逆向分析，开发应用加固工具与代码混淆模块。</p>
+        </li>
+        <li>
+          <span class="period">2017 – 2018</span>
+          <h3>ARM64 二进制重写</h3>
+          <p>参与研发 ARM64 二进制重写工具，在编译后为程序加入保护逻辑。合作发表论文 <a href="#repica">REPICA</a>，研究如何重写 ARM 位置无关代码。</p>
+        </li>
+        <li>
+          <span class="period">2019 – 2021</span>
+          <h3>XNU 内核漏洞挖掘</h3>
+          <p>主持 XNU 内核漏洞检测项目，用 Word2Vec 表示汇编指令，匹配不同编译优化级别下的同源函数。探索用程序切片与 Transformer 识别漏洞。合作开发空指针解引用检测工具 <a href="#npdhunter">NPDHunter</a>。</p>
+        </li>
+        <li>
+          <span class="period">2022 – 2024</span>
+          <h3>智能合约安全</h3>
+          <p>主持以太坊智能合约安全研究，开发 EVM 字节码符号执行工具，追踪多笔交易中的跨合约调用，检测重入漏洞。成果入选 <a href="#usenix">USENIX Security 2023 海报专场</a>。</p>
+        </li>
+        <li>
+          <span class="period">2024 至今</span>
+          <h3>软件供应链安全</h3>
+          <p>带领团队建设漏洞与投毒情报库，梳理开源组件、源码仓库与发行包的对应关系。将可达性分析接入构建流水线，拦截新增且可达的高危漏洞，按升级风险分批修复存量漏洞。</p>
+        </li>
+        <li>
+          <span class="period">2026</span>
+          <h3>编程 Agent 评测</h3>
+          <p>与合作者研究<a href="#agent-study">编程 Agent 何时验证结果、何时结束任务</a>。通过跨仓库对照实验，比较自动检查与多轮自查的效果，公开数据与复现代码。</p>
+        </li>
+      </ol>
+    </section>
+
     <section id="governance" aria-labelledby="governance-title">
       <h2 id="governance-title">供应链安全治理 <span lang="en">Supply Chain Security</span></h2>
-      <p class="scope">软件成分分析涵盖源码、二进制文件和容器镜像。模型安全审查追溯数据与权重的来源，Agent 审计核实工具权限与实际行为。</p>
+      <p class="scope">Maven 父 POM 可以指定组件版本，应用却未必引入该组件。判断漏洞影响范围时，分层核对项目声明、构建模型与运行时依赖，再通过软件成分分析确认二进制文件和容器镜像里实际包含哪些组件。</p>
       <table class="governance" aria-labelledby="governance-title">
         <thead>
           <tr>
@@ -125,6 +162,7 @@
 
     <section id="research" aria-labelledby="focus">
       <h2 id="focus">安全 Agent 与工具 <span lang="en">Selected Work</span></h2>
+      <p class="scope">漏洞挖掘和公开情报提供线索。Agent 追溯受影响的版本，分析工具核实调用路径与补丁状态，工程师结合可利用性验证结果和升级成本制定修复方案。</p>
       <div class="topics">
         <article id="intel">
           <img src="assets/advisory.svg" width="80" height="65" alt="">
@@ -137,7 +175,7 @@
           <img src="assets/program.svg" width="80" height="65" alt="">
           <div>
             <h3>补丁核验 Agent</h3>
-            <p>即使版本号没有变化，也可调用离线引擎比对源码或二进制文件，核实上游补丁是否已移植到旧分支。</p>
+            <p>厂商把补丁移植到旧分支后，版本号可能保持不变。调用离线引擎比对源码或二进制文件，核实修复是否已包含在交付版本中。</p>
           </div>
         </article>
         <article id="reachability">
@@ -183,28 +221,14 @@
           </div>
         </article>
       </div>
-    </section>
-
-    <section id="practice" aria-labelledby="methods">
-      <h2 id="methods">研究方向 <span lang="en">Research</span></h2>
-      <div class="experience">
-        <section>
-          <h3>编程语言与程序分析</h3>
-          <p>研究<a href="#matching">跨架构函数匹配</a>与代码相似性检测。从源码、中间表示（IR）和二进制中提取控制流与数据流特征，用于开源组件溯源和补丁识别。</p>
-        </section>
-        <section>
-          <h3>漏洞挖掘</h3>
-          <p>合作开发 <a href="#npdhunter">NPDHunter</a>，检测二进制程序中的空指针解引用漏洞。主持智能合约安全研究，运用符号执行检测跨合约重入漏洞，成果在 <a href="#usenix">USENIX Security 2023 海报专场</a>展示。</p>
-        </section>
-        <section>
-          <h3>Agent 评测</h3>
-          <p>基于 CyberGym 独立开发安全 Agent 盲测平台，用同一组任务比较不同版本的表现。合作研究<a href="#agent-study">编程 Agent 何时验证结果、何时结束任务</a>。</p>
-        </section>
+      <div class="feature">
+        <h3>安全 Agent 盲测平台</h3>
+        <p>基于 CyberGym 独立开发。隐去题目来源，让不同版本的 Agent 在相同条件下验证同一批漏洞的可利用性。</p>
       </div>
     </section>
 
     <section id="papers" aria-labelledby="publications">
-      <h2 id="publications">论文与开源 <span lang="en">Publications</span></h2>
+      <h2 id="publications">论文、开源与写作 <span lang="en">Publications &amp; Writing</span></h2>
       <ol class="works">
         <li id="agent-study">
           <div class="venue"><time>2026</time> arXiv 预印本</div>
@@ -235,7 +259,7 @@
             <p lang="en">Sami Ullah, <strong>Wenhui Jin</strong>, Heekuck Oh</p>
           </div>
         </li>
-        <li>
+        <li id="repica">
           <div class="venue"><time>2018</time> IEEE Access</div>
           <div class="reference">
             <a class="paper" href="https://doi.org/10.1109/ACCESS.2018.2868411" lang="en">REPICA: Rewriting Position Independent Code of ARM<svg class="external" aria-hidden="true"><use href="#diagonal"/></svg></a>
@@ -243,6 +267,10 @@
           </div>
         </li>
       </ol>
+      <div class="feature" id="writing">
+        <h3>技术写作</h3>
+        <p><a href="https://binary-1024.github.io/supply-chain-evolution/">《软件供应链安全演进史》</a>梳理开源软件、大模型与 Agent 的风险演变。<a href="https://binary-1024.github.io/slow-thinking-agent/">《慢慢思考》</a>记录 Agent 设计与开发中的工程取舍。四册图谱与工程笔记均收录于<a href="library/">人工智能书房</a>。</p>
+      </div>
     </section>
 
     <section id="education" aria-labelledby="history">

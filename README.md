@@ -1,10 +1,15 @@
 # 金文会 · Wenhui Jin
 
-[个人首页](https://binary-1024.github.io/) · [供应链安全治理](https://binary-1024.github.io/#governance) · [安全 Agent 与工具](https://binary-1024.github.io/#research) · [研究方向](https://binary-1024.github.io/#practice) · [论文与开源](https://binary-1024.github.io/#papers) · [教育经历](https://binary-1024.github.io/#education)
+[个人首页](https://binary-1024.github.io/) · [安全研究与工程实践](https://binary-1024.github.io/#practice) · [供应链安全治理](https://binary-1024.github.io/#governance) · [安全 Agent 与工具](https://binary-1024.github.io/#research) · [论文、开源与写作](https://binary-1024.github.io/#papers) · [教育经历](https://binary-1024.github.io/#education)
 
-## 供应链安全治理
+软件安全工程师，汉阳大学计算机科学与工程博士。曾主持 XNU 内核与智能合约漏洞检测研究，独立开发跨架构离线补丁检测引擎，带领团队研发多款安全 Agent。
 
-从源码、二进制文件和容器镜像中识别软件成分，追溯模型权重的来源，核查 Agent 工具的实际权限。[查看治理实践](https://binary-1024.github.io/#governance)，对照开源软件、大模型和 Agent 生态中的合规、漏洞、投毒与攻防问题。
+## 漏洞研究与软件供应链安全
+
+- [研究与工程经历](https://binary-1024.github.io/#practice)涵盖 Android 应用安全、ARM64 二进制重写、内核漏洞挖掘、智能合约安全、软件供应链治理与编程 Agent 评测。
+- [供应链安全治理](https://binary-1024.github.io/#governance)按开源软件、大模型与 Agent 生态列出合规、漏洞、投毒和攻防四类问题。
+- [安全 Agent 与工具](https://binary-1024.github.io/#research)介绍漏洞情报核验、补丁识别、可达性分析、修复与升级、AI 供应链审计和盲测平台。
+- [论文与开源成果](https://binary-1024.github.io/#papers)收录论文、会议海报及编程 Agent 研究的[数据与复现代码](https://github.com/binary-1024/agentic-coding-field-study)。
 
 ## 知识库 · 人工智能书房
 
