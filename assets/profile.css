@@ -1,6 +1,6 @@
 @font-face {
   font-family: Song;
-  src: url("fonts/profile.woff2?v=2") format("woff2");
+  src: url("fonts/profile.woff2?v=3") format("woff2");
   font-weight: 640;
   font-display: swap;
 }
@@ -64,6 +64,7 @@ h1 span { font: italic 425 .5em/1 var(--roman); color: var(--pine); letter-spaci
 .degree { font-size: clamp(17px, 1.34vw, 20px); letter-spacing: .025em; margin: 13px 0 18px; font-weight: 500 }
 .degree span { color: var(--rust); font-weight: 700; margin-inline: .32em }
 .summary { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.95; color: var(--text); max-width: 28em; text-wrap: pretty }
+.summary strong { display: block; color: var(--pine); font-weight: 600; margin-bottom: 4px }
 .actions { margin-top: 30px; gap: 26px }
 .actions a { min-height: 46px; gap: 10px; font-size: 15px; font-weight: 500 }
 .actions .primary { padding: 8px 20px; border-radius: 5px; background: var(--pine); color: white; gap: 20px }
@@ -72,6 +73,34 @@ h1 span { font: italic 425 .5em/1 var(--roman); color: var(--pine); letter-spaci
 h2 { font: 640 28px/1.4 var(--song); gap: 14px }
 h2 span { font: italic 425 21px/1 var(--roman); letter-spacing: -.01em; color: var(--muted); padding-top: 6px }
 h2::after { content: ""; flex: 1; margin-left: 9px; height: 1px; background-color: var(--rule) }
+.lifecycle {
+  --space: clamp(25px, 3vw, 46px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space);
+  margin-top: 27px;
+  counter-reset: phase;
+}
+.lifecycle li { position: relative; counter-increment: phase }
+.lifecycle li::before {
+  content: counter(phase, decimal-leading-zero);
+  display: block;
+  color: var(--rust);
+  font: 560 23px/1 var(--roman);
+  font-variant-numeric: lining-nums;
+  margin-bottom: 12px;
+}
+.lifecycle li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 42px;
+  right: calc(14px - var(--space));
+  height: 5px;
+  background: radial-gradient(circle at calc(100% - 2.5px) center, #899d8f 2px, transparent 2.5px),
+              linear-gradient(#b9c7ba, #b9c7ba) left center / calc(100% - 3px) 1px no-repeat;
+}
+#practice h2 { font-family: var(--roman), var(--song) }
 .topics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 34px }
 article { --pad: clamp(28px, 3vw, 46px); padding-inline: var(--pad) }
 article:first-child { padding-left: 0 }
@@ -79,8 +108,8 @@ article:last-child { padding-right: 0 }
 article + article { border-left: 1px solid var(--rule) }
 article img { margin-left: -4px; margin-bottom: 18px }
 h3 { font: 640 clamp(21px, 1.6vw, 24px)/1.45 var(--song) }
-article p { color: var(--text); font-size: clamp(15px, 1.11vw, 16px); margin-top: 12px; line-height: 1.9; text-wrap: pretty }
-#papers, #education { margin-top: clamp(58px, 5.2vw, 80px) }
+article p, .lifecycle p { color: var(--text); font-size: clamp(15px, 1.11vw, 16px); margin-top: 12px; line-height: 1.9; text-wrap: pretty }
+#practice, #papers, #education { margin-top: clamp(58px, 5.2vw, 80px) }
 .works, .schools { margin-top: 10px }
 .works li, .schools li { display: grid; grid-template-columns: 22% 1fr; padding-block: 25px }
 .works li + li, .schools li + li { border-top: 1px solid var(--fine) }
@@ -115,6 +144,10 @@ footer svg { transform: rotate(-90deg); width: 16px }
   article { --pad: 24px }
   .works li { grid-template-columns: 25% 1fr }
 }
+@media (max-width: 980px) {
+  .lifecycle { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 36px; --space: 36px }
+  .lifecycle li:nth-child(2)::after { display: none }
+}
 @media (max-width: 900px) {
   .mast { min-height: 70px }
   nav { gap: 20px; font-size: 14px }
@@ -143,16 +176,25 @@ footer svg { transform: rotate(-90deg); width: 16px }
   h1 { font-size: clamp(46px, 10vw, 58px); justify-content: center }
   .degree { text-align: center; margin-block: 14px }
   .summary { max-width: 30em; margin-inline: auto }
+  .summary strong { text-align: center }
   .actions { justify-content: center }
   .study { width: 100%; max-width: 475px }
   h2 { gap: 11px; font-size: 23px }
   h2 span { font-size: 19px }
+  .lifecycle { grid-template-columns: 1fr; gap: 23px; margin-top: 24px }
+  .lifecycle li { padding-left: 44px }
+  .lifecycle li::before { position: absolute; top: 4px; left: 0; font-size: 21px }
+  .lifecycle li:not(:last-child)::after {
+    display: block; top: 32px; bottom: -16px; left: 11px; width: 1px; height: auto; background: var(--rule);
+  }
+  .lifecycle p { font-size: 15px; line-height: 1.8; margin-top: 6px }
+  #practice { padding-top: 12px }
   .topics { display: block; margin-top: 6px }
   article { padding: 20px 0; display: grid; grid-template-columns: 70px 1fr; gap: 6px 16px }
   article + article { border-left: none; border-top: 1px solid var(--fine) }
   article img { grid-row: span 2; width: 100%; height: auto; margin: 0 }
   article p { margin: 0; font-size: 15px; line-height: 1.8 }
-  #papers, #education { margin-top: 32px }
+  #practice, #papers, #education { margin-top: 32px }
   .works, .schools { margin-top: 4px }
   .works li { display: block; padding-block: 20px }
   .venue { display: flex; align-items: baseline; gap: 12px; margin-bottom: 9px; font-size: 13px }
@@ -168,6 +210,7 @@ footer svg { transform: rotate(-90deg); width: 16px }
   .wrap { width: calc(100% - 40px) }
   nav a:first-child, nav .library svg, footer span[lang] { display: none }
   nav { gap: 13px; font-size: 13px; letter-spacing: 0 }
+  #research h2 span { display: none }
   .signature { font-size: 20px }
   .signature img { width: 26px; height: 26px }
   #intro { padding-top: 36px }

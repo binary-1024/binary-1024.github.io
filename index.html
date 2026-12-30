@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f8f1">
-  <title>金文会 · Wenhui Jin | 软件安全研究</title>
-  <meta name="description" content="金文会（Wenhui Jin），汉阳大学计算机科学与工程博士。研究编程语言与程序分析、软件供应链安全和智能体评测。个人论文、开源研究与知识库。">
+  <title>金文会 · Wenhui Jin | 漏洞全生命周期研究与安全 Agent</title>
+  <meta name="description" content="金文会（Wenhui Jin），汉阳大学计算机科学与工程博士。专注漏洞全生命周期研究，结合程序分析与安全 Agent，开展漏洞情报研判、漏洞挖掘、可利用性验证与漏洞修复。">
   <link rel="canonical" href="https://binary-1024.github.io/">
   <meta property="og:title" content="金文会 · Wenhui Jin">
-  <meta property="og:description" content="软件安全研究者。关于编程语言与程序分析、软件供应链安全和智能体评测的研究与写作。">
+  <meta property="og:description" content="一个漏洞，什么时候才算真正修好了？从程序分析到安全 Agent，研究漏洞从发现到修复的全过程。">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://binary-1024.github.io/">
@@ -28,9 +28,9 @@
     openLibraryBookmark();
     window.addEventListener('hashchange', openLibraryBookmark);
   </script>
-  <link rel="preload" href="assets/fonts/profile.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/profile.woff2?v=3" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/profile.css?v=2">
+  <link rel="stylesheet" href="assets/profile.css?v=3">
 </head>
 <body id="about">
   <a class="skip" href="#intro">跳到个人介绍</a>
@@ -52,7 +52,7 @@
       </a>
       <nav aria-label="主导航">
         <a href="#about">关于我</a>
-        <a href="#research">研究<span>方向</span></a>
+        <a href="#research">安全<span>研究</span></a>
         <a href="#papers">论文<span>与开源</span></a>
         <a href="#education">教育<span>经历</span></a>
         <a class="library" href="library/"><svg aria-hidden="true"><use href="#book"/></svg>知识库</a>
@@ -65,7 +65,7 @@
       <div class="bio">
         <h1 id="name">金文会 <span lang="en">Wenhui Jin</span></h1>
         <p class="degree">软件安全研究者 <span>·</span> 计算机科学与工程博士</p>
-        <p class="summary">我在汉阳大学读博时，研究程序分析与二进制安全。现在，我把这些方法用于软件成分分析和补丁识别，也研究怎样验证 AI 智能体的工作。</p>
+        <p class="summary"><strong>一个漏洞，什么时候才算真正修好了？</strong>在汉阳大学读博时，我研究如何在二进制程序和智能合约中发现漏洞。如今，我研发安全 Agent，结合程序分析与测试，从一条漏洞情报追到用户手里的软件。</p>
         <div class="actions">
           <a class="primary" href="library/">进入知识库 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="github" href="https://github.com/binary-1024">
@@ -80,24 +80,46 @@
     </section>
 
     <section id="research" aria-labelledby="focus">
-      <h2 id="focus">研究方向 <span lang="en">Research</span></h2>
-      <div class="topics">
-        <article>
-          <img src="assets/program.svg" width="80" height="65" alt="">
-          <h3>编程语言与程序分析</h3>
-          <p>代码改写或重新编译后，哪些特征还能保留？我从源码、中间表示（IR）和二进制中提取控制流、数据流等特征，通过代码相似性比对追溯开源成分，对照关键逻辑的变化识别补丁。</p>
-        </article>
-        <article>
-          <img src="assets/supply.svg" width="80" height="65" alt="">
-          <h3>软件供应链安全</h3>
-          <p>版本号没变，补丁打上了吗？我从依赖清单追到实际交付的组件，核实上游修复是否已回移到当前版本，再结合调用路径判断产品是否受影响。</p>
-        </article>
-        <article>
-          <img src="assets/verify.svg" width="80" height="65" alt="">
-          <h3>智能体评测</h3>
-          <p>编程智能体说「完成了」，还有什么没做？我回看长期项目的执行记录，用独立测试检查智能体停下时遗漏了哪些任务。</p>
-        </article>
-      </div>
+      <h2 id="focus">漏洞全生命周期 <span lang="en">Vulnerability Research</span></h2>
+      <ol class="lifecycle">
+        <li>
+          <h3>漏洞情报</h3>
+          <p>同一个漏洞，两份公告列出的版本却对不上。我核对上游修复记录和实际发布的软件包，标明哪些版本受影响、哪些还缺证据。</p>
+        </li>
+        <li>
+          <h3>漏洞挖掘</h3>
+          <p>有些漏洞，单看一个函数很难发现。我用静态分析和符号执行，研究跨函数的空指针解引用和多个智能合约交互时的重入风险。</p>
+        </li>
+        <li>
+          <h3>漏洞可利用性验证</h3>
+          <p>代码能被调用，漏洞就一定能被利用吗？我结合业务调用路径和部署配置，在隔离环境中验证触发条件，判断实际影响。</p>
+        </li>
+        <li>
+          <h3>漏洞修复与复核</h3>
+          <p>直接修补，还是升级组件？我比较改动范围与兼容性风险，再对交付版本做回归测试，检查漏洞是否修复、原有功能是否正常。</p>
+        </li>
+      </ol>
+
+      <section id="practice" aria-labelledby="methods">
+        <h2 id="methods">从程序分析到安全 Agent <span lang="en">In Practice</span></h2>
+        <div class="topics">
+          <article>
+            <img src="assets/program.svg" width="80" height="65" alt="">
+            <h3>编程语言与程序分析</h3>
+            <p>开源代码经过改写和编译，还能认出来吗？做软件成分分析时，我从源码、中间表示（IR）和二进制中提取控制流、数据流等特征，通过代码相似性比对追溯来源。</p>
+          </article>
+          <article>
+            <img src="assets/supply.svg" width="80" height="65" alt="">
+            <h3>软件供应链安全</h3>
+            <p>版本号没变，补丁打上了吗？维护者有时会把修复移植到旧版本。做补丁识别时，我对照上游修复前后的关键逻辑，核实这处改动是否进入了最终交付的产品。</p>
+          </article>
+          <article>
+            <img src="assets/verify.svg" width="80" height="65" alt="">
+            <h3>安全 Agent 与评测</h3>
+            <p>我让安全 Agent 核对公告、追溯代码变更。它说「已修复」，就要指出哪段代码、哪条测试记录支持这个结论。我用独立工具复核，再通过盲测找出误报和漏报。</p>
+          </article>
+        </div>
+      </section>
     </section>
 
     <section id="papers" aria-labelledby="publications">
