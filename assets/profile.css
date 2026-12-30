@@ -1,6 +1,6 @@
 @font-face {
   font-family: Song;
-  src: url("fonts/profile.woff2") format("woff2");
+  src: url("fonts/profile.woff2?v=2") format("woff2");
   font-weight: 640;
   font-display: swap;
 }
